@@ -193,6 +193,7 @@ const config = {
           pair('chooseHint', 'მინიშნება · Hint under the closed books', { long: true }),
           pair('contents', 'სარჩევი · "Contents" heading and button'),
           pair('open', 'გახსნა · "Open" (read aloud for a closed book)'),
+          pair('choose', 'წინ გამოტანა · "Bring forward" (read aloud for a book behind)'),
           pair('close', 'დახურვა · "Close book" button'),
           pair('mute', 'ხმის გამორთვა · Mute button label'),
           pair('unmute', 'ხმის ჩართვა · Sound-on button label'),

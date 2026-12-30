@@ -1,14 +1,14 @@
 // Sheet music on the piano's music desk (index.html #page-scores).
-// Closed books stand on the desk: swipe (or use the arrows) to choose one, tap it to open. The open book
-// is a page-flip book (StPageFlip, vendor/page-flip.browser.js, MIT); its contents (სარჩევი) list the
-// songs, each jumping to its first page. Books and songs come from data/scores.json (/admin).
+// Closed books stand stacked on the desk: the chosen one in front, the others peeking out behind it. Tap
+// one behind (or swipe) to bring it forward, tap the front one to open it. The open book is a page-flip
+// book (StPageFlip, vendor/page-flip.browser.js, MIT) in the centre of the desk; its contents (სარჩევი)
+// float beside it and list the songs, each jumping to its first page. Books come from data/scores.json.
 (function () {
   const $ = (id) => document.getElementById(id);
   const stage = $('flipbook-stage');
   const host = $('flipbook');
   const viewer = $('viewer');
   const covers = $('covers');
-  const track = $('covers-track');
   const tocList = $('toc-list');
   const toc = $('toc');
   const tocToggle = $('toc-toggle');
@@ -38,7 +38,6 @@
   // The editor stores uploads as "/assets/..."; the site lives in a sub-folder, so make paths relative.
   const srcOf = (p) => String((p && p.src) || '').replace(/^\/+/, '');
   const quote = (t) => (I18n.lang === 'ka' ? `„${t}“` : `“${t}”`);
-  const desktopToc = () => window.matchMedia('(min-width: 900px)').matches;
 
   // Songs of a book as page ranges: "from" is the first page, "to" the last (empty = up to the next song).
   function songsOf(b) {
@@ -49,35 +48,54 @@
     });
   }
 
-  // ── closed books: a swipeable row of covers ──
+  // ── closed books, stacked ──
   function renderCovers() {
-    track.replaceChildren(...books.map((b, i) => {
-      const el = document.createElement('div');
-      el.className = 'cover-slide';
-      el.setAttribute('role', 'group');
-      el.innerHTML = `
-        <button class="closed-book" aria-label="${esc(I18n.t('scores.open'))}: ${esc(L(b.title))}">
-          <img src="${esc(srcOf(b.pages[0]))}" alt="" ${i > 1 ? 'loading="lazy"' : ''}>
-          <span class="closed-book-spine" aria-hidden="true"></span>
-        </button>`;
-      el.querySelector('button').addEventListener('click', () => openBook(i));
+    covers.replaceChildren(...books.map((b, i) => {
+      const el = document.createElement('button');
+      el.className = 'closed-book';
+      el.dataset.i = i;
+      el.innerHTML = `<img src="${esc(srcOf(b.pages[0]))}" alt=""><span class="closed-book-spine" aria-hidden="true"></span>`;
+      el.addEventListener('click', () => (i === chosen ? openBook(i) : choose(i)));
       return el;
     }));
-    covers.classList.toggle('single', books.length < 2);
-    requestAnimationFrame(() => scrollToCover(chosen, 'instant'));
+    layoutCovers();
   }
 
-  function scrollToCover(i, behavior = 'smooth') {
-    const slide = track.children[i];
-    if (slide) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior });
+  // Front book in the middle; the others alternate behind it to the left and right, smaller and darker.
+  function layoutCovers() {
+    const n = books.length;
+    [...covers.children].forEach((el) => {
+      const i = +el.dataset.i;
+      const d = (i - chosen + n) % n; // 0 = front
+      const side = d % 2 ? -1 : 1;
+      const step = Math.ceil(d / 2);
+      el.style.setProperty('--x', d ? `${side * (16 + (step - 1) * 9)}%` : '0%');
+      el.style.setProperty('--s', d ? String(1 - step * 0.1) : '1');
+      el.style.setProperty('--r', d ? `${side * (3 + step)}deg` : '0deg');
+      el.style.setProperty('--b', d ? String(1 - step * 0.22) : '1');
+      el.style.zIndex = String(n - d);
+      el.classList.toggle('front', d === 0);
+      el.setAttribute('aria-label', `${I18n.t(d ? 'scores.choose' : 'scores.open')}: ${L(books[i].title)}`);
+      el.tabIndex = 0;
+    });
   }
 
-  track.addEventListener('scroll', () => {
-    const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    if (i !== chosen && books[i]) { chosen = i; renderCaption(); }
-  }, { passive: true });
-  $('cover-prev').addEventListener('click', () => scrollToCover(Math.max(0, chosen - 1)));
-  $('cover-next').addEventListener('click', () => scrollToCover(Math.min(books.length - 1, chosen + 1)));
+  function choose(i) {
+    chosen = (i + books.length) % books.length;
+    layoutCovers();
+    renderCaption();
+  }
+
+  // Swipe sideways over the stack to bring the next book forward.
+  let swipe = null;
+  covers.addEventListener('touchstart', (e) => { const t = e.touches[0]; swipe = { x: t.clientX, y: t.clientY }; }, { passive: true });
+  covers.addEventListener('touchend', (e) => {
+    if (!swipe) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - swipe.x;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(t.clientY - swipe.y)) choose(chosen + (dx < 0 ? 1 : -1));
+    swipe = null;
+  });
 
   // ── text under the piano ──
   function songAt(i) {
@@ -117,7 +135,7 @@
       li.innerHTML = `<button type="button"><span class="toc-name">${esc(L(s.song.title))}${s.song.note ? ` <em>${esc(L(s.song.note))}</em>` : ''}</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-page">${s.from}</span></button>`;
       li.firstElementChild.addEventListener('click', () => {
         if (book) book.flip(s.from - 1);
-        if (!desktopToc()) setToc(false);
+        if (!tocFits()) setToc(false);
       });
       return li;
     }));
@@ -126,6 +144,13 @@
   function setToc(open) {
     toc.classList.toggle('open', open);
     tocToggle.setAttribute('aria-expanded', String(open));
+  }
+  // Contents start open when they fit beside the book without covering it.
+  function tocFits() {
+    const desk = $('desk').getBoundingClientRect();
+    const bookEl = host.querySelector('.stf__parent') || host;
+    const b = bookEl.getBoundingClientRect();
+    return b.width > 0 && (b.left - desk.left) >= toc.offsetWidth + 24;
   }
   tocToggle.addEventListener('click', () => setToc(!toc.classList.contains('open')));
 
@@ -142,6 +167,7 @@
     renderCaption();
     init(true);
     $('piano').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => { if (current && tocFits()) setToc(true); }, 700);
   }
 
   function closeBook() {
@@ -152,7 +178,7 @@
     covers.hidden = false;
     host.replaceChildren();
     renderCaption();
-    requestAnimationFrame(() => scrollToCover(chosen, 'instant'));
+    layoutCovers();
   }
   $('book-close').addEventListener('click', closeBook);
 
@@ -189,7 +215,7 @@
   }
 
   function sizeLimits() {
-    const fs = document.fullscreenElement === stage;
+    const fs = document.fullscreenElement === stage || stage.classList.contains('fake-fs');
     const maxH = Math.max(300, window.innerHeight - (fs ? 40 : 230));
     return { maxH, maxW: Math.round(maxH * aspect) };
   }
@@ -268,10 +294,11 @@
   document.addEventListener('keydown', (e) => {
     if (!visible || e.target.closest('input, textarea')) return;
     if (!book) {
-      if (e.key === 'ArrowRight') scrollToCover(Math.min(books.length - 1, chosen + 1));
-      if (e.key === 'ArrowLeft') scrollToCover(Math.max(0, chosen - 1));
+      if (e.key === 'ArrowRight') choose(chosen + 1);
+      if (e.key === 'ArrowLeft') choose(chosen - 1);
       return;
     }
+    if (e.key === 'Escape' && stage.classList.contains('fake-fs')) setFakeFs(false);
     if (e.key === 'ArrowRight') { book.flipNext(); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { book.flipPrev(); e.preventDefault(); }
     if (e.key === 'Escape' && toc.classList.contains('open')) setToc(false);
@@ -296,11 +323,32 @@
   stage.addEventListener('touchend', () => { touch = null; });
   stage.addEventListener('touchcancel', () => { touch = null; });
 
+  // Full screen: the real thing where the browser allows it; iPhones don't for a page element, so there
+  // the book fills the window instead.
+  // The stage moves to <body> meanwhile: on phones the content panel is frosted glass, and that would
+  // keep a fixed-position element inside it instead of over the whole screen.
+  const stageHome = document.createComment('flipbook-stage');
+  function setFakeFs(on) {
+    if (on && !stage.classList.contains('fake-fs')) { stage.before(stageHome); document.body.appendChild(stage); }
+    if (!on && stage.classList.contains('fake-fs')) stageHome.replaceWith(stage);
+    stage.classList.toggle('fake-fs', on);
+    document.documentElement.classList.toggle('no-scroll', on);
+    if (visible && current) init();
+  }
   $('flip-fs').addEventListener('click', () => {
     if (document.fullscreenElement) document.exitFullscreen();
-    else stage.requestFullscreen?.();
+    else if (stage.classList.contains('fake-fs')) setFakeFs(false);
+    else if (stage.requestFullscreen && document.fullscreenEnabled) {
+      // Some browsers refuse or never answer (embedded views): then fill the window instead.
+      const fallback = setTimeout(() => { if (!document.fullscreenElement) setFakeFs(true); }, 700);
+      stage.requestFullscreen().catch(() => { clearTimeout(fallback); setFakeFs(true); });
+    }
+    else setFakeFs(true);
   });
-  document.addEventListener('fullscreenchange', () => { if (visible && current) init(); });
+  document.addEventListener('fullscreenchange', () => {
+    stage.classList.toggle('is-fs', document.fullscreenElement === stage);
+    if (visible && current) init();
+  });
   // Rebuild so the book fits a new window size, but not for the small height changes phones make while
   // scrolling (the address bar showing and hiding): rebuilding then made the page jump and flicker.
   let lastW = window.innerWidth;
@@ -313,7 +361,7 @@
     lastW = w;
     lastH = h;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (current) init(); else scrollToCover(chosen, 'instant'); }, 250);
+    resizeTimer = setTimeout(() => { if (current) init(); }, 250);
   });
   I18n.onChange(() => { renderCovers(); renderToc(); renderCaption(); });
 
@@ -324,8 +372,7 @@
     show() {
       visible = true;
       if (current && !book) requestAnimationFrame(() => init());
-      else requestAnimationFrame(() => scrollToCover(chosen, 'instant'));
     },
-    hide() { visible = false; },
+    hide() { visible = false; if (stage.classList.contains('fake-fs')) setFakeFs(false); },
   };
 })();

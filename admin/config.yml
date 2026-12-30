@@ -864,6 +864,19 @@ collections:
                 label: "English"
                 widget: "string"
                 required: false
+          - name: "choose"
+            label: "წინ გამოტანა · \"Bring forward\" (read aloud for a book behind)"
+            widget: "object"
+            required: true
+            fields:
+              - name: "ka"
+                label: "ქართული · Georgian"
+                widget: "string"
+                required: true
+              - name: "en"
+                label: "English"
+                widget: "string"
+                required: false
           - name: "close"
             label: "დახურვა · \"Close book\" button"
             widget: "object"

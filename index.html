@@ -128,23 +128,47 @@
       <!-- A brown grand piano. Closed books stand on its music desk: swipe to choose one, open it, and its
            contents (სარჩევი) appear beside it. The keyboard plays, with a mute button. -->
       <div class="piano" id="piano">
-        <div class="piano-lid" aria-hidden="true"></div>
+        <!-- The raised lid on its prop, seen from the player's seat: what makes it a grand piano. -->
+        <svg class="piano-lid" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="walnut" patternUnits="userSpaceOnUse" width="1000" height="220"><image href="assets/walnut.jpg" width="1000" height="220" preserveAspectRatio="xMidYMid slice"/></pattern>
+            <linearGradient id="lid-shade" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".55" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+            <linearGradient id="lid-under" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#140904"/><stop offset=".6" stop-color="#2a140b"/><stop offset="1" stop-color="#3d2013"/></linearGradient>
+          </defs>
+          <!-- the lid's polished underside: the big wing rising to the right -->
+          <path d="M14 220 L998 4 L1000 220 Z" fill="url(#walnut)"/>
+          <path d="M14 220 L998 4 L1000 220 Z" fill="url(#lid-under)" opacity=".72"/>
+          <path d="M14 220 L998 4 L1000 220 Z" fill="url(#lid-shade)"/>
+          <!-- reflection on the lacquer -->
+          <path d="M380 210 L930 40 L960 60 L470 214 Z" fill="#fff" opacity=".06"/>
+          <!-- prop stick -->
+          <path d="M760 220 L842 62" stroke="#1c0d07" stroke-width="10" stroke-linecap="round"/>
+          <path d="M760 220 L842 62" stroke="#b27e52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <!-- the lid's front edge -->
+          <path d="M8 220 L996 0 L1000 14 L30 220 Z" fill="url(#walnut)"/>
+          <path d="M8 220 L996 0 L1000 14 L30 220 Z" fill="#000" opacity=".25"/>
+          <path d="M8 220 L996 0" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+        </svg>
         <div class="piano-desk">
           <div class="desk" id="desk">
-            <!-- closed books -->
-            <div class="covers" id="covers" aria-roledescription="carousel">
-              <button class="cover-nav prev" id="cover-prev" data-i18n-aria="scores.prev" aria-label="წინა">‹</button>
-              <div class="covers-track" id="covers-track"></div>
-              <button class="cover-nav next" id="cover-next" data-i18n-aria="scores.next" aria-label="შემდეგი">›</button>
-            </div>
-            <!-- open book + contents -->
+            <!-- closed books, stacked: the chosen one in front, the others peeking out behind it -->
+            <div class="covers" id="covers"></div>
+            <!-- open book in the centre; contents float over the desk -->
             <div class="open-book" id="viewer" hidden>
+              <button class="desk-pill toc-pill" id="toc-toggle" aria-controls="toc" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span data-i18n="scores.contents">სარჩევი</span>
+              </button>
               <aside class="toc" id="toc">
                 <h2 class="toc-title" data-i18n="scores.contents">სარჩევი</h2>
                 <ol class="toc-list" id="toc-list"></ol>
               </aside>
               <div class="flipbook-stage" id="flipbook-stage">
                 <div class="flipbook" id="flipbook"></div>
+                <button class="desk-pill fs-pill" id="flip-fs" data-i18n-title="scores.fullscreen" data-i18n-aria="scores.fullscreen">
+                  <svg class="i-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                  <svg class="i-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -156,14 +180,22 @@
               <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
           </div>
-          <div class="piano-keyboard" id="keyboard" aria-hidden="true"></div>
+          <!-- keys seen from the bench: the key tops recede, their front edges face you -->
+          <div class="kb-view"><div class="piano-keyboard" id="keyboard" aria-hidden="true"></div></div>
+          <div class="key-fronts" id="key-fronts" aria-hidden="true"></div>
+          <div class="key-slip" aria-hidden="true"></div>
+        </div>
+        <!-- legs and the lyre with its three brass pedals -->
+        <div class="piano-under" aria-hidden="true">
+          <span class="leg left"></span>
+          <span class="lyre"><i></i><i></i><i></i></span>
+          <span class="leg right"></span>
         </div>
       </div>
       <!-- under the piano: which book / song, and the page controls -->
       <div class="wrap desk-bar">
         <p class="desk-caption" id="desk-caption" aria-live="polite"></p>
         <div class="flip-controls" id="flip-controls" hidden>
-          <button class="btn btn-ghost" id="toc-toggle" aria-controls="toc" aria-expanded="false"><span data-i18n="scores.contents">სარჩევი</span></button>
           <button class="btn btn-ghost" id="flip-prev"><span aria-hidden="true">←</span> <span data-i18n="scores.prev">წინა</span></button>
           <label class="page-jump">
             <span data-i18n="scores.page">გვერდი</span>
@@ -171,9 +203,6 @@
             <span data-i18n="scores.of">/</span> <span id="flip-total">–</span>
           </label>
           <button class="btn btn-ghost" id="flip-next"><span data-i18n="scores.next">შემდეგი</span> <span aria-hidden="true">→</span></button>
-          <button class="icon-btn" id="flip-fs" data-i18n-title="scores.fullscreen" data-i18n-aria="scores.fullscreen">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-          </button>
           <button class="btn btn-ghost" id="book-close"><span data-i18n="scores.close">დახურვა</span></button>
         </div>
         <p class="hint" id="desk-hint"></p>

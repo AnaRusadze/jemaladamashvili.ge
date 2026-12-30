@@ -4,6 +4,7 @@
 (function () {
   const kb = document.getElementById('keyboard');
   const btn = document.getElementById('sound-btn');
+  const fronts = document.getElementById('key-fronts');
   if (!kb || !btn) return;
 
   let muted = false;
@@ -45,6 +46,11 @@
       }
     }
     kb.innerHTML = keys.join('');
+    // The front edges of the white keys, facing the player, below the receding key tops.
+    if (fronts) {
+      fronts.style.setProperty('--whites', whites);
+      fronts.innerHTML = Array.from({ length: whites }, (_, i) => `<span style="--i:${i}"></span>`).join('');
+    }
   }
 
   // ── sound: a few harmonics with a quick attack and a long, darkening decay ──
@@ -99,16 +105,22 @@
     const el = document.elementFromPoint(x, y);
     return el && el.closest && el.closest('#keyboard .wkey, #keyboard .bkey');
   }
+  function front(key, on) {
+    if (!fronts || !key.classList.contains('wkey')) return;
+    const i = [...kb.querySelectorAll('.wkey')].indexOf(key);
+    fronts.children[i]?.classList.toggle('down', on);
+  }
   function press(key) {
     if (!key || key === last) return;
-    if (last) last.classList.remove('down');
+    if (last) { last.classList.remove('down'); front(last, false); }
     last = key;
     key.classList.add('down');
+    front(key, true);
     play(+key.dataset.midi);
   }
   function release() {
     down = false;
-    if (last) last.classList.remove('down');
+    if (last) { last.classList.remove('down'); front(last, false); }
     last = null;
   }
   kb.addEventListener('pointerdown', (e) => {
