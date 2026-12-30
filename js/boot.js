@@ -15,6 +15,7 @@
     'js/flipbook.js',
     'js/gallery.js',
     'js/app.js',
+    'js/motion.js',
   ];
 
   const getJSON = (path) =>
