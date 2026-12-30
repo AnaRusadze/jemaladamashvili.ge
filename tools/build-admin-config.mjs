@@ -175,7 +175,7 @@ const config = {
     // ── Sheet music ──
     {
       name: 'scores', label: 'ნოტები · Sheet music',
-      description: 'Each book is split into songs: give each song its first page (and last page if a lyrics or blank page follows). Books without songs show whole on their shelf. To add a new book, use "Sheet music: upload".',
+      description: 'Books stand closed on the piano; visitors swipe to choose one and open it. Its songs form the contents list (სარჩევი): give each song its first page (and last page if a lyrics or blank page follows). To add a new book, use "Sheet music: upload".',
       files: [
         file('page', 'გვერდის ტექსტები და თაროები · Page texts & shelves', 'data/content/scores.json', [
           pair('title', 'სათაური · Title'),
@@ -183,15 +183,19 @@ const config = {
             { name: 'id', label: "Short id (latin letters, digits, dashes; don't change it once books use it)", widget: 'string', ...ID },
             pair('title', 'სათაური · Title'),
           ], { summary: '{{title.ka}} · {{id}}', min: 1 }),
-          pair('booksTitle', 'სრული კრებულების სათაური · "Complete books" heading'),
           pair('empty', 'ცარიელი თარო · Empty shelf text'),
           pair('pages', 'სიტყვა "გვერდი" (რაოდენობასთან) · Word after a page count'),
-          pair('fromBook', 'სიმღერის წყარო · "From" (before the book title)'),
           pair('pagesShort', 'გვერდების შემოკლება · Short "pages" (pp.)'),
           pair('prev', 'წინა · Previous'), pair('next', 'შემდეგი · Next'), pair('page', 'გვერდი · Page'),
           pair('of', 'გვერდის მრიცხველი · Page counter separator'),
           pair('fullscreen', 'მთელ ეკრანზე · Full screen'),
-          pair('hint', 'მინიშნება · Hint under the book', { long: true }),
+          pair('hint', 'მინიშნება · Hint under the open book', { long: true }),
+          pair('chooseHint', 'მინიშნება · Hint under the closed books', { long: true }),
+          pair('contents', 'სარჩევი · "Contents" heading and button'),
+          pair('open', 'გახსნა · "Open" (read aloud for a closed book)'),
+          pair('close', 'დახურვა · "Close book" button'),
+          pair('mute', 'ხმის გამორთვა · Mute button label'),
+          pair('unmute', 'ხმის ჩართვა · Sound-on button label'),
         ]),
         file('books', 'წიგნები და სიმღერები · Books & songs', 'data/scores.json', [
           list('books', 'Books (shelf order)', 'Book', [

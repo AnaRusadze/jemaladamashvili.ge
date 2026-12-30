@@ -3,14 +3,6 @@
     "ka": "ნოტები",
     "en": "Sheet music"
   },
-  "booksTitle": {
-    "ka": "სრული კრებულები",
-    "en": "Complete books"
-  },
-  "fromBook": {
-    "ka": "კრებულიდან",
-    "en": "From"
-  },
   "pagesShort": {
     "ka": "გვ.",
     "en": "pp."
@@ -62,5 +54,29 @@
         "en": "Sacred chants"
       }
     }
-  ]
+  ],
+  "contents": {
+    "ka": "სარჩევი",
+    "en": "Contents"
+  },
+  "open": {
+    "ka": "გახსნა",
+    "en": "Open"
+  },
+  "close": {
+    "ka": "დახურვა",
+    "en": "Close book"
+  },
+  "chooseHint": {
+    "ka": "გადაფურცლეთ კრებულის ასარჩევად და შეეხეთ გასახსნელად. კლავიატურაზეც შეგიძლიათ დაუკრათ.",
+    "en": "Swipe to choose a collection, tap it to open. You can play the keyboard, too."
+  },
+  "mute": {
+    "ka": "ხმის გამორთვა",
+    "en": "Mute the piano"
+  },
+  "unmute": {
+    "ka": "ხმის ჩართვა",
+    "en": "Turn the piano sound on"
+  }
 }

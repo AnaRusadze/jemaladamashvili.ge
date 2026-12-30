@@ -664,7 +664,7 @@ collections:
             summary: "{{ka}} · {{cat}}"
   - name: "scores"
     label: "ნოტები · Sheet music"
-    description: "Each book is split into songs: give each song its first page (and last page if a lyrics or blank page follows). Books without songs show whole on their shelf. To add a new book, use \"Sheet music: upload\"."
+    description: "Books stand closed on the piano; visitors swipe to choose one and open it. Its songs form the contents list (სარჩევი): give each song its first page (and last page if a lyrics or blank page follows). To add a new book, use \"Sheet music: upload\"."
     files:
       - name: "page"
         label: "გვერდის ტექსტები და თაროები · Page texts & shelves"
@@ -708,19 +708,6 @@ collections:
                     required: false
             summary: "{{title.ka}} · {{id}}"
             min: 1
-          - name: "booksTitle"
-            label: "სრული კრებულების სათაური · \"Complete books\" heading"
-            widget: "object"
-            required: true
-            fields:
-              - name: "ka"
-                label: "ქართული · Georgian"
-                widget: "string"
-                required: true
-              - name: "en"
-                label: "English"
-                widget: "string"
-                required: false
           - name: "empty"
             label: "ცარიელი თარო · Empty shelf text"
             widget: "object"
@@ -736,19 +723,6 @@ collections:
                 required: false
           - name: "pages"
             label: "სიტყვა \"გვერდი\" (რაოდენობასთან) · Word after a page count"
-            widget: "object"
-            required: true
-            fields:
-              - name: "ka"
-                label: "ქართული · Georgian"
-                widget: "string"
-                required: true
-              - name: "en"
-                label: "English"
-                widget: "string"
-                required: false
-          - name: "fromBook"
-            label: "სიმღერის წყარო · \"From\" (before the book title)"
             widget: "object"
             required: true
             fields:
@@ -839,7 +813,7 @@ collections:
                 widget: "string"
                 required: false
           - name: "hint"
-            label: "მინიშნება · Hint under the book"
+            label: "მინიშნება · Hint under the open book"
             widget: "object"
             required: true
             fields:
@@ -850,6 +824,84 @@ collections:
               - name: "en"
                 label: "English"
                 widget: "text"
+                required: false
+          - name: "chooseHint"
+            label: "მინიშნება · Hint under the closed books"
+            widget: "object"
+            required: true
+            fields:
+              - name: "ka"
+                label: "ქართული · Georgian"
+                widget: "text"
+                required: true
+              - name: "en"
+                label: "English"
+                widget: "text"
+                required: false
+          - name: "contents"
+            label: "სარჩევი · \"Contents\" heading and button"
+            widget: "object"
+            required: true
+            fields:
+              - name: "ka"
+                label: "ქართული · Georgian"
+                widget: "string"
+                required: true
+              - name: "en"
+                label: "English"
+                widget: "string"
+                required: false
+          - name: "open"
+            label: "გახსნა · \"Open\" (read aloud for a closed book)"
+            widget: "object"
+            required: true
+            fields:
+              - name: "ka"
+                label: "ქართული · Georgian"
+                widget: "string"
+                required: true
+              - name: "en"
+                label: "English"
+                widget: "string"
+                required: false
+          - name: "close"
+            label: "დახურვა · \"Close book\" button"
+            widget: "object"
+            required: true
+            fields:
+              - name: "ka"
+                label: "ქართული · Georgian"
+                widget: "string"
+                required: true
+              - name: "en"
+                label: "English"
+                widget: "string"
+                required: false
+          - name: "mute"
+            label: "ხმის გამორთვა · Mute button label"
+            widget: "object"
+            required: true
+            fields:
+              - name: "ka"
+                label: "ქართული · Georgian"
+                widget: "string"
+                required: true
+              - name: "en"
+                label: "English"
+                widget: "string"
+                required: false
+          - name: "unmute"
+            label: "ხმის ჩართვა · Sound-on button label"
+            widget: "object"
+            required: true
+            fields:
+              - name: "ka"
+                label: "ქართული · Georgian"
+                widget: "string"
+                required: true
+              - name: "en"
+                label: "English"
+                widget: "string"
                 required: false
       - name: "books"
         label: "წიგნები და სიმღერები · Books & songs"

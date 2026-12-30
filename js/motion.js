@@ -27,7 +27,7 @@
   }
 
   // ── 3 & 4. Staff lines draw in, cards rise in, as they come into view ──
-  const REVEAL = '.staff-rule, .video-card, .piano-key, .book-card, .gallery-item, .card, #about-honours li';
+  const REVEAL = '.staff-rule, .video-card, .gallery-item, .card, #about-honours li';
   const io = new IntersectionObserver((entries) => {
     // Cards that arrive together come in one after another.
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {
@@ -46,18 +46,6 @@
       node.querySelectorAll?.(REVEAL).forEach(watch);
     }
   }).observe(document.querySelector('main'), { childList: true, subtree: true });
-
-  // ── 5. Sheet music: the viewer opens like a book when a song is picked ──
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.piano-key, .book-card')) return;
-    setTimeout(() => {
-      const book = document.getElementById('flipbook');
-      if (!book) return;
-      book.classList.remove('opening');
-      void book.offsetWidth; // restart the animation
-      book.classList.add('opening');
-    }, 30);
-  });
 
   // ── 7. Equaliser bars while a video plays ──
   const player = document.getElementById('player');

@@ -13,6 +13,7 @@
     'js/theme.js',
     'js/videos.js',
     'js/flipbook.js',
+    'js/piano.js',
     'js/gallery.js',
     'js/app.js',
     'js/motion.js',

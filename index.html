@@ -124,46 +124,60 @@
 
     <!-- ───────────── SCORES ───────────── -->
     <section class="page" id="page-scores" data-page="scores" hidden>
-      <div class="wrap page-head">
-        <h1 data-i18n="scores.title">ნოტები</h1>
-        <div class="staff-rule" aria-hidden="true"></div>
-      </div>
-      <div class="wrap">
-        <div class="viewer" id="viewer" hidden>
-          <div class="viewer-head">
-            <h2 id="book-title"></h2>
-            <p class="lead" id="book-meta"></p>
-          </div>
-          <!-- Brown grand piano: the open score rests on the piano's own music desk. -->
-          <div class="piano">
-            <div class="piano-lid" aria-hidden="true"><span class="piano-brand" data-i18n="name">ჯემალ ადამაშვილი</span></div>
-            <div class="piano-desk">
+      <h1 class="visually-hidden" data-i18n="scores.title">ნოტები</h1>
+      <!-- A brown grand piano. Closed books stand on its music desk: swipe to choose one, open it, and its
+           contents (სარჩევი) appear beside it. The keyboard plays, with a mute button. -->
+      <div class="piano" id="piano">
+        <div class="piano-lid" aria-hidden="true"></div>
+        <div class="piano-desk">
+          <div class="desk" id="desk">
+            <!-- closed books -->
+            <div class="covers" id="covers" aria-roledescription="carousel">
+              <button class="cover-nav prev" id="cover-prev" data-i18n-aria="scores.prev" aria-label="წინა">‹</button>
+              <div class="covers-track" id="covers-track"></div>
+              <button class="cover-nav next" id="cover-next" data-i18n-aria="scores.next" aria-label="შემდეგი">›</button>
+            </div>
+            <!-- open book + contents -->
+            <div class="open-book" id="viewer" hidden>
+              <aside class="toc" id="toc">
+                <h2 class="toc-title" data-i18n="scores.contents">სარჩევი</h2>
+                <ol class="toc-list" id="toc-list"></ol>
+              </aside>
               <div class="flipbook-stage" id="flipbook-stage">
                 <div class="flipbook" id="flipbook"></div>
               </div>
             </div>
-            <div class="piano-case" aria-hidden="true"><div class="piano-keyboard"></div></div>
           </div>
-          <div class="flip-controls">
-            <button class="btn btn-ghost" id="flip-prev"><span aria-hidden="true">←</span> <span data-i18n="scores.prev">წინა</span></button>
-            <label class="page-jump">
-              <span data-i18n="scores.page">გვერდი</span>
-              <input type="number" id="flip-page" min="1" value="1" inputmode="numeric">
-              <span data-i18n="scores.of">/</span> <span id="flip-total">–</span>
-            </label>
-            <button class="btn btn-ghost" id="flip-next"><span data-i18n="scores.next">შემდეგი</span> <span aria-hidden="true">→</span></button>
-            <button class="icon-btn" id="flip-fs" data-i18n-title="scores.fullscreen" data-i18n-aria="scores.fullscreen">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <div class="piano-case">
+          <div class="piano-fallboard">
+            <button class="sound-btn" id="sound-btn" aria-pressed="false" data-i18n-aria="scores.mute">
+              <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
           </div>
-          <p class="hint hint-keys" data-i18n="scores.hint"></p>
+          <div class="piano-keyboard" id="keyboard" aria-hidden="true"></div>
         </div>
-        <div class="shelves" id="shelves"></div>
-        <section class="books-row" aria-labelledby="books-title">
-          <h2 id="books-title" data-i18n="scores.booksTitle">სრული კრებულები</h2>
-          <div class="shelf-books" id="books"></div>
-        </section>
-
+      </div>
+      <!-- under the piano: which book / song, and the page controls -->
+      <div class="wrap desk-bar">
+        <p class="desk-caption" id="desk-caption" aria-live="polite"></p>
+        <div class="flip-controls" id="flip-controls" hidden>
+          <button class="btn btn-ghost" id="toc-toggle" aria-controls="toc" aria-expanded="false"><span data-i18n="scores.contents">სარჩევი</span></button>
+          <button class="btn btn-ghost" id="flip-prev"><span aria-hidden="true">←</span> <span data-i18n="scores.prev">წინა</span></button>
+          <label class="page-jump">
+            <span data-i18n="scores.page">გვერდი</span>
+            <input type="number" id="flip-page" min="1" value="1" inputmode="numeric">
+            <span data-i18n="scores.of">/</span> <span id="flip-total">–</span>
+          </label>
+          <button class="btn btn-ghost" id="flip-next"><span data-i18n="scores.next">შემდეგი</span> <span aria-hidden="true">→</span></button>
+          <button class="icon-btn" id="flip-fs" data-i18n-title="scores.fullscreen" data-i18n-aria="scores.fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <button class="btn btn-ghost" id="book-close"><span data-i18n="scores.close">დახურვა</span></button>
+        </div>
+        <p class="hint" id="desk-hint"></p>
+        <p class="wood-credit">Walnut photo: <a href="https://commons.wikimedia.org/wiki/File:Noce_canaletto.jpg" target="_blank" rel="noopener">Ale.G.2001</a>, CC BY-SA 4.0</p>
       </div>
     </section>
 
