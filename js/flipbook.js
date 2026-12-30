@@ -154,6 +154,10 @@
   }
 
   function init() {
+    try { build(); } catch (err) { console.error('Flip-book:', err); }
+  }
+
+  function build() {
     destroy();
     if (!current || !visible) return;
     pages = current.book.pages.slice(current.from - 1, current.to);
@@ -231,10 +235,19 @@
     else stage.requestFullscreen?.();
   });
   document.addEventListener('fullscreenchange', () => { if (visible) init(); });
+  // Rebuild so the book fits a new window size, but not for the small height changes phones make while
+  // scrolling (the address bar shrinking and growing): rebuilding then made the page jump and flicker.
+  let lastW = window.innerWidth;
+  let lastH = window.innerHeight;
   window.addEventListener('resize', () => {
     if (!visible) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < 160 && !document.fullscreenElement) return;
+    lastW = w;
+    lastH = h;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(init, 250); // rebuild so the book fits the new window height
+    resizeTimer = setTimeout(init, 250);
   });
   I18n.onChange(() => { renderShelves(); renderHeader(); });
 

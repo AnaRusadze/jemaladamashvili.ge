@@ -100,17 +100,11 @@ button { font: inherit; color: inherit; }
 }
 .lang-btn:hover { border-color: var(--accent); }
 
-.theme-picker { position: relative; }
-.theme-menu {
-  position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; padding: 6px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
-}
-.theme-item {
-  display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border: 0; border-radius: 10px;
-  background: none; cursor: pointer; text-align: left; font-size: .92rem;
-}
-.theme-item:hover { background: color-mix(in srgb, var(--soft) 40%, transparent); }
-.theme-item[aria-checked='true'] { font-weight: 700; color: var(--accent); }
+/* Light / dark switch: shows the moon in light mode, the sun in dark mode. */
+.scheme-btn svg { width: 20px; height: 20px; }
+.scheme-btn .i-sun { display: none; }
+.scheme-btn[aria-pressed='true'] .i-sun { display: block; }
+.scheme-btn[aria-pressed='true'] .i-moon { display: none; }
 .swatches { display: flex; }
 .swatches i { width: 16px; height: 22px; border: 1px solid rgb(0 0 0 / .12); }
 .swatches i:first-child { border-radius: 5px 0 0 5px; }
@@ -321,6 +315,7 @@ button { font: inherit; color: inherit; }
 
 /* ─── Flipbook ─── */
 .flipbook-stage {
+  touch-action: pan-y; /* a vertical swipe over the book scrolls the page */
   position: relative; display: flex; justify-content: center; align-items: center;
   padding: 36px 16px; border-radius: 20px; margin-top: 8px;
   background:

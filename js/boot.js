@@ -15,7 +15,6 @@
     'js/flipbook.js',
     'js/gallery.js',
     'js/app.js',
-    'js/dev-palette.js', // dev-only palette tool: remove this line before launch
   ];
 
   const getJSON = (path) =>
@@ -46,8 +45,8 @@
   }
 
   async function start() {
-    // Palettes: applied as soon as they arrive; a failure keeps the built-in default.
-    getJSON('data/themes.json').then((d) => window.Theme && Theme.setThemes(d.themes)).catch(console.error);
+    // Light and dark colours: applied as soon as they arrive; a failure keeps the last known ones.
+    getJSON('data/themes.json').then((d) => window.Theme && Theme.setPalettes(d)).catch(console.error);
 
     const [files, videos, scores] = await Promise.all([
       Promise.all(CONTENT.map((s) => getJSON(`data/content/${s}.json`))),

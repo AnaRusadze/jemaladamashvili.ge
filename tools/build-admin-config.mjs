@@ -41,6 +41,20 @@ const videoOptions = [...catOptions(music.categories), { label: 'ფილმი
 const image = (name, label, required = false) => ({ name, label, widget: 'image', required });
 const file = (name, label, file, fields, extra = {}) => ({ name, label, file, format: 'json', fields, ...extra });
 
+const palette = (name, label) => ({
+  name, label, widget: 'object',
+  fields: [
+    { name: 'bg', label: 'Around the page (behind the background picture)', widget: 'color' },
+    { name: 'surface', label: 'Content panel, header, cards', widget: 'color' },
+    { name: 'accent', label: 'Accent (active tab, links, chips)', widget: 'color' },
+    { name: 'text', label: 'Body text', widget: 'color' },
+    { name: 'soft', label: 'Soft (staff lines, hover fills)', widget: 'color' },
+    { name: 'heading', label: 'Headings and name (optional; empty = accent)', widget: 'color', required: false },
+    { name: 'button', label: 'Main buttons (optional; empty = accent)', widget: 'color', required: false },
+    { name: 'buttonText', label: 'Text on main buttons (optional; empty = automatic)', widget: 'color', required: false },
+  ],
+});
+
 const bookFields = [
   { name: 'id', label: 'Short id (latin letters, digits, dashes)', widget: 'string', ...ID },
   select('cat', 'თარო · Shelf', shelfOptions),
@@ -64,13 +78,13 @@ const config = {
     // ── Design ──
     {
       name: 'design', label: 'დიზაინი · Design',
-      description: 'Site name, menu (titles and order), colour palettes and labels used on every page.',
+      description: 'Site name, menu (titles and order), light and dark colours, and labels used on every page.',
       files: [
         file('site', 'საიტი · Site name & labels', 'data/content/site.json', [
           pair('name', 'სახელი · Name'), pair('role', 'პროფესია · Role'), pair('dates', 'თარიღები · Dates'),
           pair('tabTitle', 'ბრაუზერის ჩანართის სათაური · Browser tab title'),
           pair('langSwitch', 'ენის ღილაკი · Language button (names the other language)'),
-          pair('themeLabel', 'ფერების ღილაკი · Palette button label'), pair('menuLabel', 'მენიუს ღილაკი · Menu button label'),
+          pair('themeLabel', 'მუქი/ნათელი ღილაკი · Dark/light button label'), pair('menuLabel', 'მენიუს ღილაკი · Menu button label'),
           image('background', 'ფონის სურათი · Background picture (around the page; empty = plain colour)'),
           { name: 'backgroundOpacity', label: 'ფონის სიმკვეთრე · Background strength (0 = invisible, 100 = full)', widget: 'number', value_type: 'int', min: 0, max: 100, default: 90, required: false },
         ]),
@@ -81,20 +95,9 @@ const config = {
             { name: 'show', label: 'Show in the menu', widget: 'boolean', default: true, required: false },
           ], { summary: '{{title.ka}} · {{title.en}}', min: 1 }),
         ]),
-        file('themes', 'ფერთა პალიტრები · Colour palettes', 'data/themes.json', [
-          list('themes', 'Palettes (drag to reorder; first = default)', 'Palette', [
-            { name: 'id', label: "Short id (latin letters, digits, dashes; don't change it later)", widget: 'string', ...ID },
-            { name: 'ka', label: 'სახელი · Name (Georgian)', widget: 'string' },
-            { name: 'en', label: 'Name (English)', widget: 'string' },
-            { name: 'bg', label: 'Background', widget: 'color' },
-            { name: 'surface', label: 'Surface (cards, header)', widget: 'color' },
-            { name: 'accent', label: 'Accent (headings, buttons, links)', widget: 'color' },
-            { name: 'text', label: 'Body text', widget: 'color' },
-            { name: 'soft', label: 'Soft (chips, highlights)', widget: 'color' },
-            { name: 'heading', label: 'Headings and name (optional; empty = accent)', widget: 'color', required: false },
-            { name: 'button', label: 'Main buttons (optional; empty = accent)', widget: 'color', required: false },
-            { name: 'buttonText', label: 'Text on main buttons (optional; empty = automatic)', widget: 'color', required: false },
-          ], { min: 1, summary: '{{ka}} · {{en}}' }),
+        file('colours', 'ფერები · Colours (light and dark)', 'data/themes.json', [
+          { ...palette('light', 'ნათელი რეჟიმი · Light mode'), hint: 'Visitors get light or dark from their device setting and can switch with the moon/sun button. Keep text and accent clearly darker (light mode) or lighter (dark mode) than the panel colour.' },
+          palette('dark', 'მუქი რეჟიმი · Dark mode'),
         ]),
       ],
     },

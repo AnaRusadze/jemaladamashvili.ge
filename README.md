@@ -16,7 +16,7 @@ The editor has one section per tab:
 
 | Section | What you can change |
 |---|---|
-| დიზაინი · Design | site name/role/dates, the **menu** (tab titles, order, hide a tab), colour palettes, header labels |
+| დიზაინი · Design | site name/role/dates, the **menu** (tab titles, order, hide a tab), light and dark colours, background picture, header labels |
 | მთავარი · Home | portrait, intro, buttons, quote, sheet-music block |
 | შესახებ · About | title, photo, paragraphs, facts, honours (add, remove, drag to reorder) |
 | მუსიკა · Music | page texts, **categories** (chips and sections), the video list |
@@ -48,7 +48,7 @@ new category can be picked a few minutes after it is saved.
 | Text and lists of each tab, menu | `data/content/<tab>.json`; each text is `{ "ka": "…", "en": "…" }` |
 | YouTube videos | `data/videos.json` |
 | Sheet-music books and songs | `data/scores.json` (see below) |
-| Colour palettes (header menu; first = default) | `data/themes.json` |
+| Light and dark colours | `data/themes.json` (`light` and `dark`; roles explained in `js/theme-boot.js`) |
 | Layout of each tab | `index.html`; lists are built by `js/pages.js` (keys like `about.facts.0.label`) |
 | Layout and styles | `css/styles.css` |
 
@@ -95,12 +95,11 @@ the title ("საბავშვო" → children, "დოკუმენტუ
 until you edit it. Run it by hand under Actions → "Sync YouTube videos" → Run workflow, or locally with
 `node tools/sync-youtube.mjs`. Run `git pull` before editing locally, since the bot may have committed.
 
-## Dev palette tool
+## Light and dark mode
 
-On localhost (or any address with `?dev=1`) a panel appears bottom-left:
-**Random palette** (or Shift+R), click a swatch to lock it, **Back**, **Copy**, **Save as theme**
-(keeps it in this browser and copies its colours; add it in /admin → Palettes or to `data/themes.json`).
-Add `?dev=0` to hide it. Before launch, delete the `dev-palette.js` script line at the bottom of `index.html`.
+The site has one palette in two versions, light and dark (`data/themes.json`, or /admin → Design → Colours).
+Visitors get the one matching their device setting; the moon/sun button in the header switches and remembers
+the choice in that browser.
 
 ## Credits
 

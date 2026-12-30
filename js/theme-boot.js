@@ -1,37 +1,39 @@
-// Colour themes. Loaded in <head> so the saved theme is applied before the page paints.
+// Colours: one light and one dark palette (data/themes.json, edited in /admin → Design → Colours).
+// Loaded in <head> so the colours are applied before the page paints.
 //
-// Each theme has five roles:
-//   bg      page background
-//   surface cards, header, panels
-//   accent  headings, buttons, links
-//   text    body text
-//   soft    highlights: chips, staff lines, hover fills
-// and two optional ones (the accent is used when they are missing):
-//   heading  headings and the name
-//   button   main buttons
-//   buttonText  text on main buttons (default: white or near-black, whichever reads better)
+// Roles in each palette:
+//   bg          around the page (behind the background picture)
+//   surface     the content panel, header, cards
+//   accent      active tab, links, chips
+//   text        body text
+//   soft        highlights: staff lines, hover fills
+//   heading     headings and the name            (optional; default: accent)
+//   button      main buttons                      (optional; default: accent)
+//   buttonText  text on main buttons              (optional; default: white or near-black)
 //
-// The palettes live in data/themes.json (edit them in /admin → Palettes; the first one is the default).
-// js/boot.js loads that file and calls Theme.setThemes(). The visitor's choice is cached in
-// localStorage, so the page paints in the right colours before the file arrives.
+// The visitor's light/dark choice is kept in localStorage "scheme"; without one the system setting is used.
 (function () {
-  // Used only until data/themes.json has loaded (and if it ever fails to load).
-  const THEMES = [
-    { id: 'polaroid', ka: 'პოლაროიდი', en: 'Polaroid', bg: '#EDE4CC', surface: '#F5F1E6', accent: '#1A8A8B',
-      text: '#2E2A24', soft: '#95B1A8', heading: '#4A2230', button: '#D28C1D', buttonText: '#FFFFFF' },
-    { id: 'storybook', ka: 'ზღაპარი', en: 'Storybook', bg: '#F6EEDC', surface: '#FBF7EE', accent: '#197877',
-      text: '#3B3034', soft: '#7DC1BA', heading: '#4A2233', button: '#C9821B' },
-  ];
+  // Used until data/themes.json has loaded once (it is then cached in localStorage "palettes").
+  const FALLBACK = {
+    light: { bg: '#EDE4CC', surface: '#F5F1E6', accent: '#1A8A8B', text: '#2E2A24', soft: '#95B1A8',
+      heading: '#4A2230', button: '#D28C1D', buttonText: '#FFFFFF' },
+    dark: { bg: '#14110F', surface: '#1E1916', accent: '#5CC3BF', text: '#E9E2D4', soft: '#3F6F6A',
+      heading: '#EDC3CB', button: '#E0A43A', buttonText: '#1A1416' },
+  };
   const ROLES = ['bg', 'surface', 'accent', 'text', 'soft'];
   const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : '');
-  const valid = (t) => t && ROLES.every((k) => /^#[0-9a-f]{6}$/i.test(t[k] || ''));
+  const valid = (t) => t && ROLES.every((k) => hex(t[k]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  // Left over from the old palette menu.
+  ['theme', 'themeColors', 'themeDefault'].forEach(store.del);
 
-  function hexToRgb(hex) {
-    const n = parseInt(hex.replace('#', ''), 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  }
-  function luminance(hex) {
-    const [r, g, b] = hexToRgb(hex).map((v) => {
+  function luminance(c) {
+    const n = parseInt(c.replace('#', ''), 16);
+    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
       v /= 255;
       return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
     });
@@ -41,75 +43,56 @@
     const [l1, l2] = [luminance(a), luminance(b)].sort((x, y) => y - x);
     return (l1 + 0.05) / (l2 + 0.05);
   }
-  // Pick the more readable of near-black / near-white on a given colour.
-  function onColor(hex) {
-    return contrast(hex, '#FFFFFF') >= contrast(hex, '#1A1416') ? '#FFFFFF' : '#1A1416';
-  }
+  // White when it is readable enough on a filled control (3:1), else near-black.
+  const onFill = (c) => (contrast(c, '#FFFFFF') >= 3 ? '#FFFFFF' : '#1A1416');
+
+  let palettes = FALLBACK;
+  try {
+    const cached = JSON.parse(store.get('palettes') || 'null');
+    if (cached && valid(cached.light) && valid(cached.dark)) palettes = cached;
+  } catch (e) {}
+
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const saved = () => (['light', 'dark'].includes(store.get('scheme')) ? store.get('scheme') : '');
+  let scheme = saved() || (media.matches ? 'dark' : 'light');
 
   function applyTheme(t) {
     const s = document.documentElement.style;
-    s.setProperty('--bg', t.bg);
-    s.setProperty('--surface', t.surface);
-    s.setProperty('--accent', t.accent);
-    s.setProperty('--text', t.text);
-    s.setProperty('--soft', t.soft);
-    // White on the accent (active tab, chips) whenever it is readable enough (3:1), else near-black.
-    s.setProperty('--on-accent', contrast(t.accent, '#FFFFFF') >= 3 ? '#FFFFFF' : '#1A1416');
-    s.setProperty('--on-soft', onColor(t.soft));
-    const heading = hex(t.heading) || t.accent;
+    for (const k of ROLES) s.setProperty(`--${k}`, t[k]);
     const button = hex(t.button) || t.accent;
-    s.setProperty('--heading', heading);
+    s.setProperty('--heading', hex(t.heading) || t.accent);
     s.setProperty('--button', button);
-    // White on a button when it is at least as readable as large text needs (3:1), else dark.
-    s.setProperty('--on-button', hex(t.buttonText) || (contrast(button, '#FFFFFF') >= 3 ? '#FFFFFF' : '#1A1416'));
+    s.setProperty('--on-button', hex(t.buttonText) || onFill(button));
+    s.setProperty('--on-accent', onFill(t.accent));
+    s.setProperty('--on-soft', onFill(t.soft));
     document.documentElement.dataset.scheme = luminance(t.bg) < 0.2 ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = t.accent;
-    document.dispatchEvent(new CustomEvent('themechange', { detail: t }));
+    if (meta) meta.content = t.surface;
+    document.dispatchEvent(new CustomEvent('themechange', { detail: { scheme } }));
+  }
+  const apply = () => applyTheme(palettes[scheme]);
+
+  // Called by js/boot.js with the contents of data/themes.json.
+  function setPalettes(data) {
+    if (!data || !valid(data.light) || !valid(data.dark)) return;
+    palettes = { light: data.light, dark: data.dark };
+    store.set('palettes', JSON.stringify(palettes));
+    apply();
   }
 
-  // localStorage "theme": a theme id, or a JSON palette saved from the dev tool.
-  // localStorage "themeColors": the colours of the chosen id, for painting before the JSON loads.
-  function savedChoice() {
-    try { return localStorage.getItem('theme') || ''; } catch (e) { return ''; }
-  }
-  function loadSaved() {
-    const raw = savedChoice();
-    try {
-      if (raw.startsWith('{')) { const t = JSON.parse(raw); if (valid(t)) return t; }
-      if (raw) {
-        const cached = JSON.parse(localStorage.getItem('themeColors') || 'null');
-        if (cached && cached.id === raw && valid(cached)) return cached;
-      }
-    } catch (e) {}
-    return THEMES.find((t) => t.id === raw) || THEMES[0];
+  function toggle() {
+    scheme = scheme === 'dark' ? 'light' : 'dark';
+    store.set('scheme', scheme);
+    apply();
   }
 
-  // Apply a theme from the list and remember it.
-  function choose(t) {
-    applyTheme(t);
-    try {
-      localStorage.setItem('theme', t.id);
-      localStorage.setItem('themeColors', JSON.stringify(t));
-    } catch (e) {}
-    window.Theme.current = t;
-  }
+  // Follow the system setting until the visitor uses the switch.
+  media.addEventListener?.('change', (e) => {
+    if (saved()) return;
+    scheme = e.matches ? 'dark' : 'light';
+    apply();
+  });
 
-  // Replace the palette list (keeps the same array, so other scripts see the change).
-  function setThemes(list) {
-    const good = (Array.isArray(list) ? list : []).filter((t) => valid(t) && t.id);
-    if (!good.length) return;
-    THEMES.splice(0, THEMES.length, ...good);
-    const raw = savedChoice();
-    if (raw.startsWith('{')) return; // a dev-tool palette stays as it is
-    const t = THEMES.find((x) => x.id === raw) || THEMES[0];
-    applyTheme(t);
-    window.Theme.current = t;
-    if (raw) { try { localStorage.setItem('themeColors', JSON.stringify(t)); } catch (e) {} }
-  }
-
-  const current = loadSaved();
-  applyTheme(current);
-
-  window.Theme = { THEMES, applyTheme, choose, setThemes, contrast, onColor, luminance, current };
+  apply();
+  window.Theme = { applyTheme, setPalettes, toggle, contrast, luminance, get scheme() { return scheme; } };
 })();
