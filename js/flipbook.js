@@ -238,7 +238,10 @@
     host.replaceChildren(mount);
     nodes = buildPages();
     const { maxH, maxW } = sizeLimits();
-    host.style.maxWidth = maxW * 2 + 'px'; // room for a two-page spread, centred
+    // Room for a two-page spread, centred; phones show one page at a time, so one page's width (a wider
+    // box would make the book reserve more height than the page and push it under the keys).
+    const fsNow = document.fullscreenElement === stage || stage.classList.contains('fake-fs');
+    host.style.maxWidth = (window.innerWidth < 720 && !fsNow ? maxW : maxW * 2) + 'px';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     book = new St.PageFlip(mount, {

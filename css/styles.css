@@ -333,7 +333,7 @@ button { font: inherit; color: inherit; }
   --desk-h: clamp(300px, calc(100svh - var(--header-h) - 215px), 820px);
   --cover-h: calc(var(--desk-h) - 26px);
 }
-@media (max-width: 719px) { :root { --desk-h: calc((100vw - 28px) * 1.47 + 56px); } }
+@media (max-width: 719px) { :root { --desk-h: calc((100vw - 28px) * 1.47 * .78 + 56px); } } /* phones: books about 78% of the screen width */
 .covers { position: relative; height: var(--cover-h); }
 .closed-book {
   position: absolute; left: 50%; bottom: 0; padding: 0; border: 0; cursor: pointer; background: #fff;
