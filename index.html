@@ -90,17 +90,20 @@
         <h1 data-i18n="about.title">ბიოგრაფია</h1>
         <div class="staff-rule" aria-hidden="true"></div>
       </div>
-      <div class="wrap about-grid">
-        <article class="prose" id="about-text">
-        </article>
-        <aside class="facts card">
-          <img class="facts-photo" src="assets/portrait.jpg" alt="" width="482" height="720" loading="lazy">
-          <h2 data-i18n="about.factsTitle">ფაქტები</h2>
+      <!-- At a glance: portrait, facts in a row, honours beside them; then the text in columns across the
+           full width, so no part of the panel stays empty. -->
+      <div class="wrap bio-glance card">
+        <img class="facts-photo" src="assets/portrait.jpg" alt="" width="482" height="720" loading="lazy">
+        <div class="bio-facts">
+          <h2 class="visually-hidden" data-i18n="about.factsTitle">ფაქტები</h2>
           <dl id="about-facts"></dl>
+        </div>
+        <div class="bio-honours">
           <h2 id="about-honours-title" data-i18n="about.honoursTitle">ჯილდოები</h2>
           <ul class="honours" id="about-honours"></ul>
-        </aside>
+        </div>
       </div>
+      <article class="wrap prose bio-text" id="about-text"></article>
       <!-- Works, part of the biography (edited in /admin under Works) -->
       <div class="wrap works-head">
         <h2 data-i18n="works.title">შემოქმედება</h2>

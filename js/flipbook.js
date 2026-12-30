@@ -167,7 +167,6 @@
     renderToc();
     renderCaption();
     init(true);
-    $('piano').scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(() => { if (current && tocFits()) setToc(true); }, 700);
   }
 
@@ -217,12 +216,11 @@
 
   function sizeLimits() {
     const fs = document.fullscreenElement === stage || stage.classList.contains('fake-fs');
-    const caseH = document.querySelector('.piano-case')?.offsetHeight || 0;
-    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
-    const phone = window.innerWidth < 720;
+    // The open book fills the same fixed area the closed books stand in (the stage's 50px top is for the
+    // contents and full-screen buttons), so opening and closing never moves the piano.
+    const desk = document.getElementById('desk').clientHeight;
     const maxH = fs ? window.innerHeight - 40
-      : phone ? Math.round((window.innerWidth - 8) / aspect) // a page as wide as the screen
-      : Math.max(260, window.innerHeight - (header + caseH + 90));
+      : Math.max(240, Math.min(desk - 52, Math.round((window.innerWidth - 16) / aspect)));
     return { maxH, maxW: Math.round(maxH * aspect) };
   }
 

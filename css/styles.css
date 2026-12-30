@@ -198,22 +198,26 @@ button { font: inherit; color: inherit; }
 .book-teaser:hover .mini-book span:last-child { transform: rotateY(-150deg); }
 
 /* About */
-.about-grid { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: start; padding-bottom: 40px; }
-.works-head h2 { font-size: 1.8rem; margin: 0 0 20px; }
-.prose { max-width: 68ch; font-size: 1.06rem; }
-.dropcap::first-letter { float: left; font: 600 3.6em/0.9 var(--serif); color: var(--accent); margin: 6px 10px 0 0; }
-.facts { position: sticky; top: calc(var(--header-h) + 20px); }
-.facts-photo { width: 110px; border-radius: 12px; aspect-ratio: 482 / 720; object-fit: cover; margin-bottom: 18px; }
-.facts h2 { font-size: 1.1rem; margin-top: 8px; }
-.facts dl { margin: 0 0 22px; display: grid; gap: 2px 0; }
-.facts dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 10px; }
-.facts dd { margin: 0; font-weight: 500; }
+.bio-glance {
+  display: grid; grid-template-columns: auto minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px 36px; align-items: start;
+  padding: 22px 26px; margin-bottom: 30px;
+}
+.facts-photo { width: 104px; border-radius: 10px; aspect-ratio: 482 / 720; object-fit: cover; }
+.bio-facts dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 28px; }
+.bio-facts dl > div, .bio-facts dt, .bio-facts dd { margin: 0; }
+.bio-facts dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.bio-facts dd { font-weight: 600; line-height: 1.45; }
+.bio-honours h2 { font-size: 1rem; margin: 0 0 6px; }
 .honours { margin: 0; padding: 0; list-style: none; }
-.honours li { padding: 8px 0 8px 26px; position: relative; border-top: 1px solid var(--line); }
+.honours li { padding: 5px 0 5px 22px; position: relative; border-top: 1px solid var(--line); line-height: 1.45; }
+.honours li:first-child { border-top: 0; }
 .honours li::before { content: '♪'; position: absolute; left: 4px; color: var(--accent); }
+/* the biography itself: newspaper columns across the whole width */
+.bio-text.prose { max-width: none; column-width: 34ch; column-gap: 48px; column-rule: 1px solid var(--line); padding-bottom: 36px; }
+.bio-text p { break-inside: avoid-column; }
 
 /* Works */
-.works-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding-bottom: 72px; }
+.works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding-bottom: 48px; }
 .work-card.wide { grid-column: 1 / -1; }
 .work-card ul { margin: 0; padding: 0; list-style: none; }
 .work-card li { padding: 10px 0 10px 28px; border-top: 1px solid var(--line); position: relative; }
@@ -321,11 +325,17 @@ button { font: inherit; color: inherit; }
     linear-gradient(180deg, #A06844, var(--wood-lo));
   border-radius: 6px 6px 0 0; box-shadow: 0 -2px 6px rgb(0 0 0 / .25), inset 0 1px 0 rgb(255 255 255 / .3);
 }
-.desk { position: relative; z-index: 1; min-height: calc(var(--cover-h) + 12px); display: grid; align-items: end; }
+.desk { position: relative; z-index: 1; height: var(--desk-h); display: grid; align-items: end; }
 
 /* Closed books, stacked: front one in the middle, the others peeking out behind it. */
-:root { --cover-h: clamp(240px, calc(100dvh - var(--header-h) - 190px), 760px); }
-.covers { position: relative; height: var(--cover-h); margin-top: 12px; }
+:root {
+  /* One fixed book area, closed or open, so the piano never jumps: the window minus header and keys.
+     Phones: as tall as a screen-wide page. */
+  --desk-h: clamp(300px, calc(100svh - var(--header-h) - 215px), 820px);
+  --cover-h: calc(var(--desk-h) - 26px);
+}
+@media (max-width: 719px) { :root { --desk-h: calc((100vw - 28px) * 1.47 + 56px); } }
+.covers { position: relative; height: var(--cover-h); }
 .closed-book {
   position: absolute; left: 50%; bottom: 0; padding: 0; border: 0; cursor: pointer; background: #fff;
   border-radius: 2px 6px 6px 2px; transform-origin: 50% 100%;
@@ -481,7 +491,7 @@ html.no-scroll, html.no-scroll body { overflow: hidden; }
 }
 @media (max-width: 720px) {
   .piano { margin-inline: -6px; }
-  .piano-desk .flipbook-stage { padding-top: 54px; }
+  .piano-desk .flipbook-stage { padding-top: 50px; }
 }
 
 /* ─── Gallery ─── */
@@ -546,15 +556,15 @@ html.no-scroll, html.no-scroll body { overflow: hidden; }
   }
   .nav.open { display: flex; }
   .nav a { padding: 12px 16px; font-size: 1.05rem; }
-  .about-grid { grid-template-columns: 1fr; gap: 32px; }
-  .facts { position: static; }
+  .bio-glance { grid-template-columns: auto minmax(0, 1fr); }
+  .bio-honours { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
   body { font-size: 1rem; }
   .hero { grid-template-columns: 1fr; padding-top: 32px; }
   .portrait { max-width: 260px; margin-inline: auto; }
   .hero-text { text-align: left; }
-  .split, .works-grid { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
   .brand-name { font-size: 1rem; }
   .block { margin-block: 44px; }
   /* Phones: the panel would cover the whole screen and hide the background picture. Inset it and make it

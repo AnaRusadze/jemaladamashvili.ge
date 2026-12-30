@@ -38,8 +38,8 @@
   // ── About ──
   fill('about-text', (C.about.paragraphs || []).map((_, i) =>
     h('p', { class: i === 0 ? 'dropcap' : null, i18n: `about.paragraphs.${i}.text` })));
-  fill('about-facts', (C.about.facts || []).flatMap((_, i) => [
-    h('dt', { i18n: `about.facts.${i}.label` }), h('dd', { i18n: `about.facts.${i}.value` })]));
+  fill('about-facts', (C.about.facts || []).map((_, i) => h('div', {}, [
+    h('dt', { i18n: `about.facts.${i}.label` }), h('dd', { i18n: `about.facts.${i}.value` })])));
   fill('about-honours', (C.about.honours || []).map((_, i) => h('li', { i18n: `about.honours.${i}.text` })));
   document.getElementById('about-honours-title').hidden = !(C.about.honours || []).length;
   const photo = document.querySelector('.facts-photo');
