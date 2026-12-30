@@ -69,10 +69,11 @@
       const d = (i - chosen + n) % n; // 0 = front
       const side = d % 2 ? -1 : 1;
       const step = Math.ceil(d / 2);
-      el.style.setProperty('--x', d ? `${side * (16 + (step - 1) * 9)}%` : '0%');
-      el.style.setProperty('--s', d ? String(1 - step * 0.1) : '1');
-      el.style.setProperty('--r', d ? `${side * (3 + step)}deg` : '0deg');
-      el.style.setProperty('--b', d ? String(1 - step * 0.22) : '1');
+      // a tidy, upright row: equal steps, same height, same shade for every book behind
+      el.style.setProperty('--x', d ? `${side * step * 22}%` : '0%');
+      el.style.setProperty('--s', d ? '0.92' : '1');
+      el.style.setProperty('--r', '0deg');
+      el.style.setProperty('--b', d ? '0.82' : '1');
       el.style.zIndex = String(n - d);
       el.classList.toggle('front', d === 0);
       el.setAttribute('aria-label', `${I18n.t(d ? 'scores.choose' : 'scores.open')}: ${L(books[i].title)}`);

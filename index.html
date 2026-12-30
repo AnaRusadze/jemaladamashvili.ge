@@ -174,7 +174,19 @@
           </div>
         </div>
         <div class="piano-case">
+          <!-- the name board above the keys: which book / song, the page controls, and the sound button -->
           <div class="piano-fallboard">
+            <p class="desk-caption" id="desk-caption" aria-live="polite"></p>
+            <div class="flip-controls" id="flip-controls" hidden>
+              <button class="btn btn-ghost" id="flip-prev"><span aria-hidden="true">←</span> <span data-i18n="scores.prev">წინა</span></button>
+              <label class="page-jump">
+                <span data-i18n="scores.page">გვერდი</span>
+                <input type="number" id="flip-page" min="1" value="1" inputmode="numeric">
+                <span data-i18n="scores.of">/</span> <span id="flip-total">–</span>
+              </label>
+              <button class="btn btn-ghost" id="flip-next"><span data-i18n="scores.next">შემდეგი</span> <span aria-hidden="true">→</span></button>
+              <button class="btn btn-ghost" id="book-close"><span data-i18n="scores.close">დახურვა</span></button>
+            </div>
             <button class="sound-btn" id="sound-btn" aria-pressed="false" data-i18n-aria="scores.mute">
               <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -185,26 +197,14 @@
           <div class="key-fronts" id="key-fronts" aria-hidden="true"></div>
           <div class="key-slip" aria-hidden="true"></div>
         </div>
-        <!-- legs and the lyre with its three brass pedals -->
+        <!-- legs -->
         <div class="piano-under" aria-hidden="true">
           <span class="leg left"></span>
-          <span class="lyre"><i></i><i></i><i></i></span>
           <span class="leg right"></span>
         </div>
       </div>
-      <!-- under the piano: which book / song, and the page controls -->
+      <!-- under the piano: a hint and the photo credit -->
       <div class="wrap desk-bar">
-        <p class="desk-caption" id="desk-caption" aria-live="polite"></p>
-        <div class="flip-controls" id="flip-controls" hidden>
-          <button class="btn btn-ghost" id="flip-prev"><span aria-hidden="true">←</span> <span data-i18n="scores.prev">წინა</span></button>
-          <label class="page-jump">
-            <span data-i18n="scores.page">გვერდი</span>
-            <input type="number" id="flip-page" min="1" value="1" inputmode="numeric">
-            <span data-i18n="scores.of">/</span> <span id="flip-total">–</span>
-          </label>
-          <button class="btn btn-ghost" id="flip-next"><span data-i18n="scores.next">შემდეგი</span> <span aria-hidden="true">→</span></button>
-          <button class="btn btn-ghost" id="book-close"><span data-i18n="scores.close">დახურვა</span></button>
-        </div>
         <p class="hint" id="desk-hint"></p>
         <p class="wood-credit">Walnut photo: <a href="https://commons.wikimedia.org/wiki/File:Noce_canaletto.jpg" target="_blank" rel="noopener">Ale.G.2001</a>, CC BY-SA 4.0</p>
       </div>
