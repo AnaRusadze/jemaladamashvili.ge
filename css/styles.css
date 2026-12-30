@@ -316,6 +316,9 @@ button { font: inherit; color: inherit; }
 /* ─── Flipbook ─── */
 .flipbook-stage {
   touch-action: pan-y; /* a vertical swipe over the book scrolls the page */
+  /* While a page turns, the library briefly lays a page outside the book; that made the page longer and the
+     browser jumped the scroll position up. Clip it, and don't let the browser re-anchor on the book. */
+  overflow: clip; overflow-anchor: none;
   position: relative; display: flex; justify-content: center; align-items: center;
   padding: 36px 16px; border-radius: 20px; margin-top: 8px;
   background:

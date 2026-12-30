@@ -2,6 +2,25 @@
 // Books come from data/scores.json (tools/build-scores.mjs, /admin); each book lists its songs.
 (function () {
   const stage = document.getElementById('flipbook-stage');
+
+  // A sideways swipe over the book turns the page; it must not also scroll the page. Phones let a swipe
+  // with a little vertical drift scroll (and fling) the page up or down, so once a touch is clearly
+  // sideways, keep the page still until the finger lifts. Up-and-down swipes still scroll as usual.
+  let touch = null;
+  stage.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    touch = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, dir: '' } : null;
+  }, { passive: true });
+  stage.addEventListener('touchmove', (e) => {
+    if (!touch) return;
+    const t = e.touches[0];
+    const dx = Math.abs(t.clientX - touch.x);
+    const dy = Math.abs(t.clientY - touch.y);
+    if (!touch.dir && dx + dy > 6) touch.dir = dx > dy ? 'x' : 'y';
+    if (touch.dir === 'x' && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  stage.addEventListener('touchend', () => { touch = null; });
+  stage.addEventListener('touchcancel', () => { touch = null; });
   const host = document.getElementById('flipbook');
   const viewer = document.getElementById('viewer');
   const prevBtn = document.getElementById('flip-prev');
