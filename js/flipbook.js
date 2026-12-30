@@ -219,7 +219,10 @@
     const fs = document.fullscreenElement === stage || stage.classList.contains('fake-fs');
     const caseH = document.querySelector('.piano-case')?.offsetHeight || 0;
     const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
-    const maxH = Math.max(260, window.innerHeight - (fs ? 40 : header + caseH + 90));
+    const phone = window.innerWidth < 720;
+    const maxH = fs ? window.innerHeight - 40
+      : phone ? Math.round((window.innerWidth - 8) / aspect) // a page as wide as the screen
+      : Math.max(260, window.innerHeight - (header + caseH + 90));
     return { maxH, maxW: Math.round(maxH * aspect) };
   }
 
