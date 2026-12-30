@@ -18,7 +18,7 @@ const music = await readJSON('data/content/music.json');
 const scores = await readJSON('data/content/scores.json');
 const PAGES = [
   ['home', 'მთავარი · Home'], ['about', 'შესახებ · About'], ['music', 'მუსიკა · Music'],
-  ['scores', 'ნოტები · Sheet music'], ['works', 'შემოქმედება · Works'], ['gallery', 'გალერეა · Gallery'],
+  ['scores', 'ნოტები · Sheet music'], ['gallery', 'გალერეა · Gallery'],
 ];
 
 // ── field helpers ──
@@ -231,7 +231,7 @@ const config = {
 
     // ── Works ──
     {
-      name: 'works', label: 'შემოქმედება · Works',
+      name: 'works', label: 'შემოქმედება · Works (shown in the Biography)',
       files: [
         file('works', 'ნაწარმოებები · Works', 'data/content/works.json', [
           pair('title', 'სათაური · Title'),

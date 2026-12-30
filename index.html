@@ -101,6 +101,11 @@
           <ul class="honours" id="about-honours"></ul>
         </aside>
       </div>
+      <!-- Works, part of the biography (edited in /admin under Works) -->
+      <div class="wrap works-head">
+        <h2 data-i18n="works.title">შემოქმედება</h2>
+      </div>
+      <div class="wrap works-grid" id="works-grid"></div>
     </section>
 
     <!-- ───────────── MUSIC ───────────── -->
@@ -133,19 +138,31 @@
           <svg class="piano-lid" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <pattern id="walnut" patternUnits="userSpaceOnUse" width="1000" height="600"><image href="assets/walnut.svg" width="1000" height="600" preserveAspectRatio="xMidYMid slice"/></pattern>
-              <linearGradient id="lid-under" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6b3c1c"/><stop offset=".45" stop-color="#c48a45"/><stop offset=".8" stop-color="#e0ac62"/><stop offset="1" stop-color="#9a6430"/></linearGradient>
-              <linearGradient id="lid-top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+              <pattern id="grain-diag" patternUnits="userSpaceOnUse" width="1000" height="600" patternTransform="rotate(-31 500 300)"><image href="assets/walnut.svg" width="1000" height="600" preserveAspectRatio="xMidYMid slice"/></pattern>
+              <linearGradient id="lid-under" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4a2712"/><stop offset=".35" stop-color="#a86f34"/><stop offset=".7" stop-color="#d9a35a"/><stop offset="1" stop-color="#b47a3c"/></linearGradient>
+              <linearGradient id="lid-depth" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+              <linearGradient id="lid-edge" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a140a"/><stop offset=".5" stop-color="#5a3018"/><stop offset="1" stop-color="#8a5532"/></linearGradient>
+              <linearGradient id="prop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c0d07"/><stop offset=".45" stop-color="#7a4a2a"/><stop offset="1" stop-color="#1c0d07"/></linearGradient>
             </defs>
-            <!-- underside, seen between the lid's edge and the case -->
-            <path d="M40 600 L985 22 L1000 40 L1000 600 Z" fill="url(#lid-under)"/>
-            <path d="M40 600 L985 22 L1000 40 L1000 600 Z" fill="url(#walnut)" opacity=".28" style="mix-blend-mode:multiply"/>
-            <!-- prop stick -->
-            <path d="M905 600 L800 150" stroke="#2a150d" stroke-width="9" stroke-linecap="round"/>
-            <path d="M905 600 L800 150" stroke="#c99a68" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
-            <!-- the lid itself, edge on: polished walnut -->
-            <path d="M8 588 L978 0 L1000 18 L40 600 Z" fill="url(#walnut)"/>
-            <path d="M8 588 L978 0 L1000 18 L40 600 Z" fill="url(#lid-top)"/>
-            <path d="M8 588 L978 0" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+            <!-- underside of the raised lid: honey veneer with its grain, darker toward the hinge -->
+            <path d="M40 600 L985 26 L1000 44 L1000 600 Z" fill="url(#lid-under)"/>
+            <path d="M40 600 L985 26 L1000 44 L1000 600 Z" fill="url(#grain-diag)" opacity=".45" style="mix-blend-mode:multiply"/>
+            <path d="M40 600 L985 26 L1000 44 L1000 600 Z" fill="url(#lid-depth)"/>
+            <!-- soft reflection of the room on the veneer -->
+            <path d="M560 600 L990 330 L1000 360 L640 600 Z" fill="#fff" opacity=".08"/>
+            <!-- prop stick, turned and polished, with its shadow on the lid -->
+            <path d="M915 600 L812 158" stroke="#000" stroke-opacity=".25" stroke-width="12" stroke-linecap="round" transform="translate(10 4)"/>
+            <path d="M905 600 L800 150" stroke="url(#prop)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M903 598 L799 152" stroke="#e8c49a" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- the lid's thick front edge: polished walnut, bevel catching the light -->
+            <path d="M6 590 L976 0 L1000 26 L40 600 Z" fill="url(#lid-edge)"/>
+            <path d="M6 590 L976 0 L1000 26 L40 600 Z" fill="url(#walnut)" opacity=".5" style="mix-blend-mode:multiply"/>
+            <path d="M6 590 L976 0" stroke="#fff" stroke-opacity=".55" stroke-width="2.4"/>
+            <path d="M40 600 L1000 26" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+            <!-- the case rim behind the music stand: the curved body seen edge-on -->
+            <path d="M0 578 Q500 566 1000 578 L1000 600 L0 600 Z" fill="url(#walnut)"/>
+            <path d="M0 578 Q500 566 1000 578 L1000 600 L0 600 Z" fill="#1a0c06" opacity=".5"/>
+            <path d="M0 578 Q500 566 1000 578" stroke="#ffe2b8" stroke-opacity=".4" stroke-width="1.5" fill="none"/>
           </svg>
           <svg class="music-stand" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
             <path d="M6 40 C6 12 26 8 44 18 C120 6 280 6 356 18 C374 8 394 12 394 40 L390 140 L10 140 Z" fill="url(#walnut)"/>
@@ -200,15 +217,6 @@
           <div class="key-slip" aria-hidden="true"></div>
         </div>
       </div>
-    </section>
-
-    <!-- ───────────── WORKS ───────────── -->
-    <section class="page" id="page-works" data-page="works" hidden>
-      <div class="wrap page-head">
-        <h1 data-i18n="works.title">შემოქმედება</h1>
-        <div class="staff-rule" aria-hidden="true"></div>
-      </div>
-      <div class="wrap works-grid" id="works-grid"></div>
     </section>
 
     <!-- ───────────── GALLERY ───────────── -->

@@ -33,14 +33,6 @@
       "show": true
     },
     {
-      "page": "works",
-      "title": {
-        "ka": "შემოქმედება",
-        "en": "Works"
-      },
-      "show": true
-    },
-    {
       "page": "gallery",
       "title": {
         "ka": "გალერეა",

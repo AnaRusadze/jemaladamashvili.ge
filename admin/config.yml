@@ -152,8 +152,6 @@ collections:
                     value: "music"
                   - label: "ნოტები · Sheet music"
                     value: "scores"
-                  - label: "შემოქმედება · Works"
-                    value: "works"
                   - label: "გალერეა · Gallery"
                     value: "gallery"
               - name: "title"
@@ -1090,7 +1088,7 @@ collections:
         multiple: true
         accept: ".pdf,.zip,.jpg,.jpeg,.png,.tif,.tiff,.webp,application/pdf,application/zip,image/*"
   - name: "works"
-    label: "შემოქმედება · Works"
+    label: "შემოქმედება · Works (shown in the Biography)"
     files:
       - name: "works"
         label: "ნაწარმოებები · Works"

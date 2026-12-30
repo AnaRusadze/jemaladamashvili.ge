@@ -31,10 +31,12 @@
   const BLACK_AFTER = [0, 1, 3, 4, 5];    // white keys followed by a black key
   function build() {
     const w = kb.clientWidth || 360;
-    const per = w < 600 ? 26 : 30;        // target width of a white key
+    const per = w < 600 ? 21 : 23;        // a real white key is about 23 mm wide: up to all 52 of them
     const whites = Math.max(14, Math.min(52, Math.round(w / per)));
-    const startOctave = whites > 28 ? 2 : 3; // keep the keyboard around middle C
+    const startOctave = whites >= 42 ? 1 : whites > 28 ? 2 : 3; // keep the keyboard around middle C
     kb.style.setProperty('--whites', whites);
+    // Real proportions: the visible part of a white key is about 3.6 times its width.
+    kb.closest('.piano-case')?.style.setProperty('--kbh', `${Math.round((w / whites) * 3.6)}px`);
     const keys = [];
     for (let i = 0; i < whites; i++) {
       const oct = startOctave + Math.floor(i / 7);
