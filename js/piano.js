@@ -55,7 +55,7 @@
     }
   }
 
-  // ── sound: modelled on a real grand piano ──
+  // ── modelled sound (stands in until the recordings have loaded) ──
   // Each note: two strings tuned a hair apart (the slow beating gives the living, "chorused" tone), with
   // slightly stretched overtones like real steel strings (inharmonicity), struck by a felt hammer an eighth
   // of the way along (which sets how loud each overtone is). Overtones die away faster the higher they are,
@@ -72,9 +72,9 @@
       master.gain.value = 0.5;
       // soundboard: a little warmth around 250 Hz, less glare up top
       const board = ctx.createBiquadFilter();
-      board.type = 'peaking'; board.frequency.value = 250; board.Q.value = 0.8; board.gain.value = 3;
+      board.type = 'peaking'; board.frequency.value = 250; board.Q.value = 0.8; board.gain.value = 1;
       const shelf = ctx.createBiquadFilter();
-      shelf.type = 'highshelf'; shelf.frequency.value = 4500; shelf.gain.value = -7;
+      shelf.type = 'highshelf'; shelf.frequency.value = 6000; shelf.gain.value = -2;
       const comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -14; comp.ratio.value = 3;
       master.connect(board).connect(shelf).connect(comp).connect(ctx.destination);
@@ -92,7 +92,7 @@
       const room = ctx.createConvolver();
       room.buffer = ir;
       const wet = ctx.createGain();
-      wet.gain.value = 0.22;
+      wet.gain.value = 0.12;
       roomIn = ctx.createGain();
       roomIn.connect(room).connect(wet).connect(master);
       // hammer knock: a short burst of noise, filtered per note
@@ -104,10 +104,46 @@
     return ctx;
   }
 
-  function play(midi, velocity = 0.75) {
+  // ── recorded piano: a Steinway grand, one recorded note every major third (assets/piano/<midi>.m4a,
+  // from the University of Iowa Musical Instrument Samples, free to use without restriction). Each key
+  // plays the nearest recording, retuned by at most two semitones, as sample players do. They load on the
+  // first touch; until they arrive the modelled sound below stands in.
+  const RECORDED = [24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108];
+  const buffers = new Map();
+  let loading = null;
+  function loadSamples(ac) {
+    if (loading) return loading;
+    loading = Promise.all(RECORDED.map((m) => fetch(`assets/piano/${m}.m4a`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
+      .then((b) => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)))
+      .then((buf) => buffers.set(m, buf))
+      .catch(() => { /* that note falls back to its neighbours or the modelled sound */ })));
+    return loading;
+  }
+
+  function play(midi) {
     if (muted) return null;
     const ac = audio();
     if (!ac) return null;
+    loadSamples(ac);
+    let best = null;
+    for (const m of buffers.keys()) if (best === null || Math.abs(m - midi) < Math.abs(best - midi)) best = m;
+    if (best === null || Math.abs(best - midi) > 4) return synth(midi);
+    const t = ac.currentTime + 0.003;
+    const src = ac.createBufferSource();
+    src.buffer = buffers.get(best);
+    src.playbackRate.value = Math.pow(2, (midi - best) / 12);
+    const note = ac.createGain();
+    note.gain.value = 0.9;
+    src.connect(note);
+    note.connect(master);
+    note.connect(roomIn);
+    src.start(t);
+    return { note, oscs: [src], midi };
+  }
+
+  function synth(midi, velocity = 0.75) {
+    const ac = ctx;
     const f0 = 440 * Math.pow(2, (midi - 69) / 12);
     const t = ac.currentTime + 0.005;
     const T = Math.min(9, Math.max(0.7, 7 * Math.pow(110 / f0, 0.55))); // ring time: long in the bass
@@ -197,6 +233,8 @@
     last = null;
     voice = null;
   }
+  // Start fetching the recordings as soon as a pointer comes near the keys.
+  kb.addEventListener('pointerenter', () => { const ac = audio(); if (ac) loadSamples(ac); }, { once: true });
   kb.addEventListener('pointerdown', (e) => {
     down = true;
     press(keyAt(e.clientX, e.clientY));

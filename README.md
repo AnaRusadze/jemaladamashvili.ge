@@ -103,5 +103,5 @@ the choice in that browser.
 
 ## Credits
 
-Biography: Georgian Wikipedia (CC BY-SA 4.0). Photo: Elene Adamashvili, Wikimedia Commons (CC BY-SA 4.0). Piano wood grain (`assets/walnut.svg`) is drawn from noise for this site.
+Biography: Georgian Wikipedia (CC BY-SA 4.0). Photo: Elene Adamashvili, Wikimedia Commons (CC BY-SA 4.0). Piano wood grain (`assets/walnut.svg`) is drawn from noise for this site. Piano notes (`assets/piano/`, trimmed and compressed): University of Iowa Electronic Music Studios, Musical Instrument Samples (Steinway grand, mf), free to use without restriction.
 Sheet music: National Parliamentary Library of Georgia. Page-flip effect: StPageFlip (MIT). Fonts: Noto Georgian (OFL).
