@@ -11,7 +11,7 @@
 //   button      main buttons                      (optional; default: accent)
 //   buttonText  text on main buttons              (optional; default: white or near-black)
 //
-// The visitor's light/dark choice is kept in localStorage "scheme"; without one the system setting is used.
+// The visitor's light/dark choice is kept in localStorage "scheme"; without one the site starts light.
 (function () {
   // Used until data/themes.json has loaded once (it is then cached in localStorage "palettes").
   const FALLBACK = {
@@ -52,9 +52,8 @@
     if (cached && valid(cached.light) && valid(cached.dark)) palettes = cached;
   } catch (e) {}
 
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
   const saved = () => (['light', 'dark'].includes(store.get('scheme')) ? store.get('scheme') : '');
-  let scheme = saved() || (media.matches ? 'dark' : 'light');
+  let scheme = saved() || 'light';
 
   function applyTheme(t) {
     const s = document.documentElement.style;
@@ -85,13 +84,6 @@
     store.set('scheme', scheme);
     apply();
   }
-
-  // Follow the system setting until the visitor uses the switch.
-  media.addEventListener?.('change', (e) => {
-    if (saved()) return;
-    scheme = e.matches ? 'dark' : 'light';
-    apply();
-  });
 
   apply();
   window.Theme = { applyTheme, setPalettes, toggle, contrast, luminance, get scheme() { return scheme; } };

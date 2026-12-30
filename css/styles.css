@@ -31,6 +31,7 @@ body {
   transition: background-color .35s, color .35s;
   min-height: 100vh; display: flex; flex-direction: column;
   padding-top: var(--header-h); /* room for the fixed header */
+  -webkit-tap-highlight-color: transparent; /* no grey square on tap (phones) */
 }
 /* Page background picture (Design → Site in /admin) behind a centred content panel. */
 body::before {
@@ -53,6 +54,7 @@ h3 { font-size: 1.2rem; }
 p { margin: 0 0 1em; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+:focus:not(:focus-visible) { outline: none; } /* keyboard users still get the ring; taps and clicks don't */
 [hidden] { display: none !important; }
 
 .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
@@ -374,6 +376,17 @@ button { font: inherit; color: inherit; }
   .brand-name { font-size: 1rem; }
   .flipbook-stage { padding: 18px 6px; }
   .block { margin-block: 44px; }
+  /* Phones: the panel would cover the whole screen and hide the background picture. Inset it and make it
+     frosted glass, so the picture frames the content at the edges and shows softly through it while
+     scrolling (the picture stays put, the content glides over it). */
+  main {
+    width: auto; margin: 12px 10px 0; border-radius: 22px 22px 0 0;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    -webkit-backdrop-filter: blur(6px) saturate(1.1); backdrop-filter: blur(6px) saturate(1.1);
+    box-shadow: 0 0 0 1px var(--line), 0 10px 40px color-mix(in srgb, var(--text) 10%, transparent);
+  }
+  body::before { opacity: min(1, calc(var(--page-image-opacity, .45) * 1.6)); }
+  :root[data-scheme='dark'] body::before { opacity: calc(var(--page-image-opacity, .45) * .35); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

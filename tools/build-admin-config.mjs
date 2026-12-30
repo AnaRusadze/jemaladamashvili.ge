@@ -96,7 +96,7 @@ const config = {
           ], { summary: '{{title.ka}} · {{title.en}}', min: 1 }),
         ]),
         file('colours', 'ფერები · Colours (light and dark)', 'data/themes.json', [
-          { ...palette('light', 'ნათელი რეჟიმი · Light mode'), hint: 'Visitors get light or dark from their device setting and can switch with the moon/sun button. Keep text and accent clearly darker (light mode) or lighter (dark mode) than the panel colour.' },
+          { ...palette('light', 'ნათელი რეჟიმი · Light mode'), hint: 'Visitors start in light mode and can switch with the moon/sun button. Keep text and accent clearly darker (light mode) or lighter (dark mode) than the panel colour.' },
           palette('dark', 'მუქი რეჟიმი · Dark mode'),
         ]),
       ],

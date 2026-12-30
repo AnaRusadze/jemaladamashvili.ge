@@ -98,7 +98,7 @@ until you edit it. Run it by hand under Actions → "Sync YouTube videos" → Ru
 ## Light and dark mode
 
 The site has one palette in two versions, light and dark (`data/themes.json`, or /admin → Design → Colours).
-Visitors get the one matching their device setting; the moon/sun button in the header switches and remembers
+Visitors start in light mode; the moon/sun button in the header switches and remembers
 the choice in that browser.
 
 ## Credits

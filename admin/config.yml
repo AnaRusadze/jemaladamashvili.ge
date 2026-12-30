@@ -212,7 +212,7 @@ collections:
                 label: "Text on main buttons (optional; empty = automatic)"
                 widget: "color"
                 required: false
-            hint: "Visitors get light or dark from their device setting and can switch with the moon/sun button. Keep text and accent clearly darker (light mode) or lighter (dark mode) than the panel colour."
+            hint: "Visitors start in light mode and can switch with the moon/sun button. Keep text and accent clearly darker (light mode) or lighter (dark mode) than the panel colour."
           - name: "dark"
             label: "მუქი რეჟიმი · Dark mode"
             widget: "object"
