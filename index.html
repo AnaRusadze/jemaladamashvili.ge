@@ -129,19 +129,20 @@
         <div class="staff-rule" aria-hidden="true"></div>
       </div>
       <div class="wrap">
-        <div class="shelves" id="shelves"></div>
-        <section class="books-row" aria-labelledby="books-title">
-          <h2 id="books-title" data-i18n="scores.booksTitle">სრული კრებულები</h2>
-          <div class="shelf-books" id="books"></div>
-        </section>
-
         <div class="viewer" id="viewer" hidden>
           <div class="viewer-head">
             <h2 id="book-title"></h2>
             <p class="lead" id="book-meta"></p>
           </div>
-          <div class="flipbook-stage" id="flipbook-stage">
-            <div class="flipbook" id="flipbook"></div>
+          <!-- Brown grand piano: the open score rests on the piano's own music desk. -->
+          <div class="piano">
+            <div class="piano-lid" aria-hidden="true"><span class="piano-brand" data-i18n="name">ჯემალ ადამაშვილი</span></div>
+            <div class="piano-desk">
+              <div class="flipbook-stage" id="flipbook-stage">
+                <div class="flipbook" id="flipbook"></div>
+              </div>
+            </div>
+            <div class="piano-case" aria-hidden="true"><div class="piano-keyboard"></div></div>
           </div>
           <div class="flip-controls">
             <button class="btn btn-ghost" id="flip-prev"><span aria-hidden="true">←</span> <span data-i18n="scores.prev">წინა</span></button>
@@ -155,8 +156,14 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
             </button>
           </div>
-          <p class="hint" data-i18n="scores.hint"></p>
+          <p class="hint hint-keys" data-i18n="scores.hint"></p>
         </div>
+        <div class="shelves" id="shelves"></div>
+        <section class="books-row" aria-labelledby="books-title">
+          <h2 id="books-title" data-i18n="scores.booksTitle">სრული კრებულები</h2>
+          <div class="shelf-books" id="books"></div>
+        </section>
+
       </div>
     </section>
 

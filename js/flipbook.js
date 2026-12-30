@@ -76,18 +76,19 @@
         shelf.innerHTML = `<p class="shelf-empty">${esc(I18n.t('scores.empty'))}</p>`;
         return;
       }
-      shelf.replaceChildren(...list.map((it) => {
+      shelf.replaceChildren(...list.map((it, i) => {
+        // Each song is an ivory key; black keys sit between them in the 2 + 3 pattern of a real keyboard.
         const el = document.createElement('button');
-        el.className = 'song-card';
+        el.className = 'piano-key';
+        if ([0, 1, 3, 4, 5].includes(i % 7) && i < list.length - 1) el.classList.add('has-black');
         if (same(it, current)) el.setAttribute('aria-current', 'true');
         const n = it.to - it.from + 1;
         const title = it.song ? L(it.song.title) : L(it.book.title);
         const note = it.song ? L(it.song.note) : '';
         el.innerHTML = `
-          <span class="song-thumb"><img src="${esc(srcOf(it.book.pages[it.from - 1]))}" alt="" loading="lazy"></span>
-          <span class="song-info"><strong>${esc(title)}</strong>
+          <span class="key-info"><strong>${esc(title)}</strong>
           ${note ? `<em>${esc(note)}</em>` : ''}
-          <small>${n} ${esc(I18n.t('scores.pages'))}${it.song ? ` · ${esc(L(it.book.title))}` : ''}</small></span>`;
+          <small>${n} ${esc(I18n.t('scores.pages'))}</small></span>`;
         el.addEventListener('click', () => select(it));
         return el;
       }));

@@ -77,7 +77,7 @@ heavier over time.
 
 Inputs are used in the order given: PDFs, image files, or a folder (images in natural name order).
 For an exact order, pass `--list pages.txt` with one file path per line.
-Optional: `--meta-ka "…" --meta-en "…"` for a subtitle line, `--source <link>` for a "View the original" link.
+Optional: `--meta-ka "…" --meta-en "…"` for a subtitle line.
 This converts the pages to light images in `assets/scores/<id>/` and adds the book to `data/scores.json`,
 where you can also fix titles by hand or in /admin.
 Single pages can also be uploaded in /admin (converted to WebP in the browser), but whole scanned books are

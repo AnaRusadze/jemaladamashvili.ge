@@ -27,7 +27,7 @@
   }
 
   // ── 3 & 4. Staff lines draw in, cards rise in, as they come into view ──
-  const REVEAL = '.staff-rule, .video-card, .song-card, .book-card, .gallery-item, .card, #about-honours li';
+  const REVEAL = '.staff-rule, .video-card, .piano-key, .book-card, .gallery-item, .card, #about-honours li';
   const io = new IntersectionObserver((entries) => {
     // Cards that arrive together come in one after another.
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {
@@ -49,7 +49,7 @@
 
   // ── 5. Sheet music: the viewer opens like a book when a song is picked ──
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.song-card, .book-card')) return;
+    if (!e.target.closest('.piano-key, .book-card')) return;
     setTimeout(() => {
       const book = document.getElementById('flipbook');
       if (!book) return;
