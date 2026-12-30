@@ -9,6 +9,7 @@
     // Unknown address: the first tab in the menu (normally Home).
     const page = ROUTES.includes(name) ? name : (Pages.menu.find((m) => m.show !== false) || { page: 'home' }).page;
     document.querySelectorAll('.page').forEach((p) => { p.hidden = p.dataset.page !== page; });
+    document.documentElement.dataset.page = page; // lets a page restyle the panel (Sheet music: no panel)
     document.querySelectorAll('[data-route]').forEach((a) => {
       if (a.dataset.route === page) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');

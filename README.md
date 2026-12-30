@@ -103,5 +103,5 @@ the choice in that browser.
 
 ## Credits
 
-Biography: Georgian Wikipedia (CC BY-SA 4.0). Photo: Elene Adamashvili, Wikimedia Commons (CC BY-SA 4.0). Piano wood (`assets/walnut.jpg`, rotated and resized): "Noce canaletto" by Ale.G.2001, Wikimedia Commons (CC BY-SA 4.0).
+Biography: Georgian Wikipedia (CC BY-SA 4.0). Photo: Elene Adamashvili, Wikimedia Commons (CC BY-SA 4.0). Piano wood grain (`assets/walnut.svg`) is drawn from noise for this site.
 Sheet music: National Parliamentary Library of Georgia. Page-flip effect: StPageFlip (MIT). Fonts: Noto Georgian (OFL).

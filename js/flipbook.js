@@ -115,13 +115,13 @@
       caption.innerHTML = b
         ? `<strong>${esc(L(b.title))}</strong> <span>${chosen + 1} / ${books.length}</span>`
         : esc(I18n.t('scores.empty'));
-      hint.textContent = I18n.t('scores.chooseHint');
+      if (hint) hint.textContent = I18n.t('scores.chooseHint');
       return;
     }
     const s = songAt(index);
     caption.innerHTML = `<strong>${esc(s ? L(s.song.title) : L(current.title))}</strong>` +
       (s ? ` <span>${esc(quote(L(current.title)))}, ${esc(I18n.t('scores.pagesShort'))} ${s.from === s.to ? s.from : `${s.from}–${s.to}`}</span>` : '');
-    hint.textContent = I18n.t('scores.hint');
+    if (hint) hint.textContent = I18n.t('scores.hint');
     [...tocList.children].forEach((li) => li.firstElementChild.setAttribute('aria-current', String(!!s && +li.dataset.from === s.from)));
   }
 
@@ -217,7 +217,9 @@
 
   function sizeLimits() {
     const fs = document.fullscreenElement === stage || stage.classList.contains('fake-fs');
-    const maxH = Math.max(300, window.innerHeight - (fs ? 40 : 150));
+    const caseH = document.querySelector('.piano-case')?.offsetHeight || 0;
+    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
+    const maxH = Math.max(260, window.innerHeight - (fs ? 40 : header + caseH + 90));
     return { maxH, maxW: Math.round(maxH * aspect) };
   }
 
