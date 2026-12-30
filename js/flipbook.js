@@ -217,7 +217,7 @@
 
   function sizeLimits() {
     const fs = document.fullscreenElement === stage || stage.classList.contains('fake-fs');
-    const maxH = Math.max(300, window.innerHeight - (fs ? 40 : 230));
+    const maxH = Math.max(300, window.innerHeight - (fs ? 40 : 150));
     return { maxH, maxW: Math.round(maxH * aspect) };
   }
 

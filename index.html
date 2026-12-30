@@ -128,28 +128,30 @@
       <!-- A brown grand piano. Closed books stand on its music desk: swipe to choose one, open it, and its
            contents (სარჩევი) appear beside it. The keyboard plays, with a mute button. -->
       <div class="piano" id="piano">
-        <!-- The raised lid on its prop, seen from the player's seat: what makes it a grand piano. -->
-        <svg class="piano-lid" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <pattern id="walnut" patternUnits="userSpaceOnUse" width="1000" height="220"><image href="assets/walnut.jpg" width="1000" height="220" preserveAspectRatio="xMidYMid slice"/></pattern>
-            <linearGradient id="lid-shade" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".55" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
-            <linearGradient id="lid-under" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#140904"/><stop offset=".6" stop-color="#2a140b"/><stop offset="1" stop-color="#3d2013"/></linearGradient>
-          </defs>
-          <!-- the lid's polished underside: the big wing rising to the right -->
-          <path d="M14 220 L998 4 L1000 220 Z" fill="url(#walnut)"/>
-          <path d="M14 220 L998 4 L1000 220 Z" fill="url(#lid-under)" opacity=".72"/>
-          <path d="M14 220 L998 4 L1000 220 Z" fill="url(#lid-shade)"/>
-          <!-- reflection on the lacquer -->
-          <path d="M380 210 L930 40 L960 60 L470 214 Z" fill="#fff" opacity=".06"/>
-          <!-- prop stick -->
-          <path d="M760 220 L842 62" stroke="#1c0d07" stroke-width="10" stroke-linecap="round"/>
-          <path d="M760 220 L842 62" stroke="#b27e52" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-          <!-- the lid's front edge -->
-          <path d="M8 220 L996 0 L1000 14 L30 220 Z" fill="url(#walnut)"/>
-          <path d="M8 220 L996 0 L1000 14 L30 220 Z" fill="#000" opacity=".25"/>
-          <path d="M8 220 L996 0" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
-        </svg>
         <div class="piano-desk">
+          <!-- Behind the book: the lid raised on its prop (its lighter underside showing), and the music stand. -->
+          <svg class="piano-lid" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="walnut" patternUnits="userSpaceOnUse" width="1000" height="600"><image href="assets/walnut.jpg" width="1000" height="600" preserveAspectRatio="xMidYMid slice"/></pattern>
+              <linearGradient id="lid-under" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6b3c1c"/><stop offset=".45" stop-color="#c48a45"/><stop offset=".8" stop-color="#e0ac62"/><stop offset="1" stop-color="#9a6430"/></linearGradient>
+              <linearGradient id="lid-top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+            </defs>
+            <!-- underside, seen between the lid's edge and the case -->
+            <path d="M40 600 L985 22 L1000 40 L1000 600 Z" fill="url(#lid-under)"/>
+            <path d="M40 600 L985 22 L1000 40 L1000 600 Z" fill="url(#walnut)" opacity=".28" style="mix-blend-mode:multiply"/>
+            <!-- prop stick -->
+            <path d="M905 600 L800 150" stroke="#2a150d" stroke-width="9" stroke-linecap="round"/>
+            <path d="M905 600 L800 150" stroke="#c99a68" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+            <!-- the lid itself, edge on: polished walnut -->
+            <path d="M8 588 L978 0 L1000 18 L40 600 Z" fill="url(#walnut)"/>
+            <path d="M8 588 L978 0 L1000 18 L40 600 Z" fill="url(#lid-top)"/>
+            <path d="M8 588 L978 0" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+          </svg>
+          <svg class="music-stand" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 40 C6 12 26 8 44 18 C120 6 280 6 356 18 C374 8 394 12 394 40 L390 140 L10 140 Z" fill="url(#walnut)"/>
+            <path d="M6 40 C6 12 26 8 44 18 C120 6 280 6 356 18 C374 8 394 12 394 40 L390 140 L10 140 Z" fill="#1a0c06" opacity=".45"/>
+            <path d="M8 38 C8 14 26 10 44 20 C120 8 280 8 356 20 C374 10 392 14 392 38" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+          </svg>
           <div class="desk" id="desk">
             <!-- closed books, stacked: the chosen one in front, the others peeking out behind it -->
             <div class="covers" id="covers"></div>

@@ -283,31 +283,32 @@ button { font: inherit; color: inherit; }
   --wood-tint: rgb(8 3 1 / .55);
 }
 /* Polished walnut: a real walnut photo (assets/walnut.jpg, Ale.G.2001, CC BY-SA 4.0) under a glossy sheen. */
-.piano-desk, .piano-case, .leg {
+.piano-case, .leg, .kb-view::before, .kb-view::after {
   background:
     linear-gradient(180deg, rgb(255 255 255 / .2), transparent 18%, transparent 72%, rgb(0 0 0 / .25)),
     radial-gradient(120% 70% at 35% 0%, rgb(255 220 180 / .14), transparent 60%),
     linear-gradient(var(--wood-tint), var(--wood-tint)),
     url(../assets/walnut.jpg) center / cover, var(--wood);
 }
-.piano { position: relative; margin: 0; scroll-margin-top: calc(var(--header-h) + 4px); }
-:root[data-scheme='dark'] .piano-lid { filter: brightness(.55); }
-/* The raised lid rises over the panel edge; that's fine, it's what a grand piano looks like. */
-.piano-lid { display: block; width: 100%; height: clamp(44px, 7vw, 120px); margin-bottom: -1px; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .25)); }
+.piano { position: relative; margin: 0; padding-top: 10px; scroll-margin-top: calc(var(--header-h) + 4px); }
+:root[data-scheme='dark'] .piano-lid, :root[data-scheme='dark'] .music-stand { filter: brightness(.6); }
 
-/* The music desk, framed, with a ledge the book stands on. */
-.piano-desk {
-  position: relative; padding: clamp(10px, 2vw, 22px) clamp(8px, 2vw, 22px) 0; border-radius: 4px 4px 0 0;
-  box-shadow: inset 0 0 0 2px var(--wood-edge), inset 0 0 0 4px rgb(217 178 94 / .28), inset 0 14px 30px rgb(0 0 0 / .45);
+/* The upper part, as a player sees it: the lid raised behind, the music stand, and the book standing big
+   in front of both. No box around it: the page shows through, like the photo's white background. */
+.piano-desk { position: relative; padding: 0 clamp(4px, 1.5vw, 20px); }
+.piano-lid { position: absolute; inset: 0 0 0 0; width: 100%; height: 100%; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .22)); }
+.music-stand { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: min(46%, 560px); height: 34%; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .3)); }
+.piano-desk::after { /* the case rim the stand rests on */
+  content: ''; position: relative; z-index: 1; display: block; height: clamp(12px, 1.7vw, 20px); margin: 0 calc(-1 * clamp(4px, 1.5vw, 20px));
+  background:
+    radial-gradient(circle, #E8C77A 0 1.2px, transparent 1.6px) 0 55% / 14px 100% repeat-x,
+    linear-gradient(180deg, #A06844, var(--wood-lo));
+  border-radius: 6px 6px 0 0; box-shadow: 0 -2px 6px rgb(0 0 0 / .25), inset 0 1px 0 rgb(255 255 255 / .3);
 }
-.piano-desk::after { /* ledge */
-  content: ''; display: block; height: clamp(10px, 1.6vw, 16px); margin: 0 calc(-1 * clamp(8px, 2vw, 22px));
-  background: linear-gradient(180deg, #A06844, var(--wood-lo)); box-shadow: 0 -4px 8px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .25);
-}
-.desk { position: relative; min-height: clamp(300px, 54vh, 540px); display: grid; align-items: end; }
+.desk { position: relative; z-index: 1; min-height: clamp(320px, 62vh, 760px); display: grid; align-items: end; }
 
 /* Closed books, stacked: front one in the middle, the others peeking out behind it. */
-.covers { position: relative; height: clamp(280px, 50vh, 500px); margin-top: 16px; }
+.covers { position: relative; height: clamp(300px, 60vh, 720px); margin-top: 16px; }
 .closed-book {
   position: absolute; left: 50%; bottom: 0; padding: 0; border: 0; cursor: pointer; background: #fff;
   border-radius: 2px 6px 6px 2px; transform-origin: 50% 100%;
@@ -318,7 +319,7 @@ button { font: inherit; color: inherit; }
 }
 .closed-book:not(.front):hover { filter: brightness(calc(var(--b, 1) + .15)); transform: translateX(-50%) translateX(var(--x)) translateY(-8px) scale(var(--s)) rotate(var(--r)); }
 .closed-book.front:hover { transform: translateX(-50%) translateY(-6px); }
-.closed-book img { display: block; height: clamp(250px, 47vh, 470px); width: auto; max-width: 60vw; object-fit: cover; border-radius: inherit; }
+.closed-book img { display: block; height: clamp(280px, 58vh, 700px); width: auto; max-width: 70vw; object-fit: cover; border-radius: inherit; }
 .closed-book-spine {
   position: absolute; inset: 0 auto 0 0; width: 7%; border-radius: 2px 0 0 2px; pointer-events: none;
   background: linear-gradient(90deg, rgb(0 0 0 / .35), rgb(255 255 255 / .18) 45%, rgb(0 0 0 / .12));
@@ -326,7 +327,7 @@ button { font: inherit; color: inherit; }
 
 /* Open book in the centre; the contents float over the desk. */
 .open-book { position: relative; }
-.piano-desk .flipbook-stage { position: relative; background: none; border-radius: 0; margin: 0; padding: 50px 0 8px; min-height: 0; }
+.piano-desk .flipbook-stage { position: relative; background: none; border-radius: 0; margin: 0; padding: 50px 0 0; min-height: 0; }
 .desk-pill {
   position: absolute; top: 10px; z-index: 6; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;
   border-radius: 999px; cursor: pointer; font: 600 .88rem var(--sans); color: var(--gold);
@@ -392,7 +393,13 @@ html.no-scroll, html.no-scroll body { overflow: hidden; }
 .sound-btn .i-off, .sound-btn[aria-pressed='true'] .i-on { display: none; }
 .sound-btn[aria-pressed='true'] .i-off { display: block; }
 /* Seen from above: flat keys, with a lit front lip on each white key. */
-.kb-view { }
+.kb-view { position: relative; margin-inline: clamp(10px, 2vw, 26px); }
+.kb-view::before, .kb-view::after { /* the rounded cheek blocks at each end of the keys */
+  content: ''; position: absolute; z-index: 3; bottom: calc(-1 * clamp(10px, 1.6vw, 16px)); top: -18px; width: clamp(18px, 3vw, 40px);
+  box-shadow: inset 0 0 0 1.5px var(--wood-edge), 0 4px 8px rgb(0 0 0 / .35), inset 0 2px 0 rgb(255 255 255 / .2);
+}
+.kb-view::before { right: 100%; border-radius: 22px 4px 4px 6px; }
+.kb-view::after { left: 100%; border-radius: 4px 22px 6px 4px; }
 .piano-keyboard {
   position: relative; height: var(--kbh);
   touch-action: pan-y; user-select: none; -webkit-user-select: none; background: var(--ebony);
