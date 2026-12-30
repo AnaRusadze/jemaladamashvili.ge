@@ -60,7 +60,6 @@ const bookFields = [
   select('cat', 'თარო · Shelf', shelfOptions),
   pair('title', 'სათაური · Title'),
   pair('meta', 'ქვესათაური · Subtitle', { required: false }),
-  { name: 'source', label: 'Link to the original (optional)', widget: 'string', required: false },
 ];
 
 const config = {
@@ -193,7 +192,6 @@ const config = {
           pair('of', 'გვერდის მრიცხველი · Page counter separator'),
           pair('fullscreen', 'მთელ ეკრანზე · Full screen'),
           pair('hint', 'მინიშნება · Hint under the book', { long: true }),
-          pair('source', 'ბმული ორიგინალზე · "View the original" link'),
         ]),
         file('books', 'წიგნები და სიმღერები · Books & songs', 'data/scores.json', [
           list('books', 'Books (shelf order)', 'Book', [

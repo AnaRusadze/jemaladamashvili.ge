@@ -26,17 +26,6 @@
     hero.prepend(layer);
   }
 
-  // ── 2. The polaroid "develops" the first time it is seen in this visit ──
-  const portrait = document.querySelector('#page-home .portrait');
-  if (portrait) {
-    try {
-      if (!sessionStorage.getItem('developed')) {
-        portrait.classList.add('developing');
-        sessionStorage.setItem('developed', '1');
-      }
-    } catch (e) { portrait.classList.add('developing'); }
-  }
-
   // ── 3 & 4. Staff lines draw in, cards rise in, as they come into view ──
   const REVEAL = '.staff-rule, .video-card, .song-card, .book-card, .gallery-item, .card, #about-honours li';
   const io = new IntersectionObserver((entries) => {

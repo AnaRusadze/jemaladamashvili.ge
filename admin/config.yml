@@ -851,19 +851,6 @@ collections:
                 label: "English"
                 widget: "text"
                 required: false
-          - name: "source"
-            label: "ბმული ორიგინალზე · \"View the original\" link"
-            widget: "object"
-            required: true
-            fields:
-              - name: "ka"
-                label: "ქართული · Georgian"
-                widget: "string"
-                required: true
-              - name: "en"
-                label: "English"
-                widget: "string"
-                required: false
       - name: "books"
         label: "წიგნები და სიმღერები · Books & songs"
         file: "data/scores.json"
@@ -912,10 +899,6 @@ collections:
                     label: "English"
                     widget: "string"
                     required: false
-              - name: "source"
-                label: "Link to the original (optional)"
-                widget: "string"
-                required: false
               - name: "songs"
                 label: "სიმღერები · Songs (in book order)"
                 label_singular: "Song"
@@ -1036,10 +1019,6 @@ collections:
             label: "English"
             widget: "string"
             required: false
-      - name: "source"
-        label: "Link to the original (optional)"
-        widget: "string"
-        required: false
       - name: "files"
         label: "Files: PDF, ZIP of page images, or images (in reading order)"
         widget: "file"

@@ -29,8 +29,6 @@
   const totalEl = document.getElementById('flip-total');
   const titleEl = document.getElementById('book-title');
   const metaEl = document.getElementById('book-meta');
-  const sourceEl = document.getElementById('book-source');
-  const sourceWrap = document.getElementById('book-source-wrap');
 
   const books = (window.SCORES && SCORES.books) || [];
   const PRELOAD = 4; // pages either side of the current one that get their image loaded
@@ -118,8 +116,6 @@
       ? [L(song.note), `${I18n.t('scores.fromBook')} ${I18n.lang === 'ka' ? `„${L(b.title)}“` : `“${L(b.title)}”`}, ${I18n.t('scores.pagesShort')} ${range(current)}`].filter(Boolean).join(' · ')
       : L(b.meta);
     metaEl.hidden = !metaEl.textContent;
-    sourceEl.href = b.source || '#';
-    sourceWrap.hidden = !b.source;
   }
 
   function open(it) {

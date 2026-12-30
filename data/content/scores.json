@@ -47,10 +47,6 @@
     "ka": "გადაფურცლეთ კუთხეზე დაჭერით, გადათრევით ან ისრებით ← →",
     "en": "Turn pages by clicking a corner, dragging, or with the ← → keys"
   },
-  "source": {
-    "ka": "ორიგინალის ნახვა",
-    "en": "View the original"
-  },
   "shelves": [
     {
       "id": "children",
